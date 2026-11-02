@@ -1,27 +1,24 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../localization/generated/app_localizations.dart';
 import '../../domain/entities/parking_spot.dart';
 import '../../domain/enums/parking_facility_type.dart';
+import '../../domain/enums/parking_service_availability.dart';
 import '../../domain/value_objects/parking_services.dart';
+import '../widgets/parking_service_availability_selector.dart';
 import '../providers/parking_provider.dart';
 
 class EditParkingScreen extends ConsumerStatefulWidget {
-  const EditParkingScreen({
-    super.key,
-    required this.parkingSpot,
-  });
+  const EditParkingScreen({super.key, required this.parkingSpot});
 
   final ParkingSpot parkingSpot;
 
   @override
-  ConsumerState<EditParkingScreen> createState() =>
-      _EditParkingScreenState();
+  ConsumerState<EditParkingScreen> createState() => _EditParkingScreenState();
 }
 
-class _EditParkingScreenState
-    extends ConsumerState<EditParkingScreen> {
+class _EditParkingScreenState extends ConsumerState<EditParkingScreen> {
   final _formKey = GlobalKey<FormState>();
 
   late final TextEditingController _nameController;
@@ -37,9 +34,7 @@ class _EditParkingScreenState
 
     final parkingSpot = widget.parkingSpot;
 
-    _nameController = TextEditingController(
-      text: parkingSpot.name,
-    );
+    _nameController = TextEditingController(text: parkingSpot.name);
 
     _services = parkingSpot.services;
     _facilityType = parkingSpot.facilityType;
@@ -51,9 +46,7 @@ class _EditParkingScreenState
     super.dispose();
   }
 
-  String _facilityTypeLabel(
-    ParkingFacilityType type,
-  ) {
+  String _facilityTypeLabel(ParkingFacilityType type) {
     switch (type) {
       case ParkingFacilityType.parking:
         return 'Parking';
@@ -91,6 +84,7 @@ class _EditParkingScreenState
       countryCode: widget.parkingSpot.countryCode,
       facilityType: _facilityType,
       totalAreaM2: widget.parkingSpot.totalAreaM2,
+      capacityGroups: widget.parkingSpot.capacityGroups,
       services: _services,
       infrastructure: widget.parkingSpot.infrastructure,
       context: widget.parkingSpot.context,
@@ -118,13 +112,9 @@ class _EditParkingScreenState
         return;
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            l10n.parkingUpdateSuccess,
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.parkingUpdateSuccess)));
 
       Navigator.of(context).pop();
     } catch (error) {
@@ -132,9 +122,7 @@ class _EditParkingScreenState
         return;
       }
 
-      _showMessage(
-        '${l10n.parkingUpdateFailed}\n$error',
-      );
+      _showMessage('${l10n.parkingUpdateFailed}\n$error');
     } finally {
       if (mounted) {
         setState(() {
@@ -145,37 +133,20 @@ class _EditParkingScreenState
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-      ),
-    );
-  }
-
-  Widget _buildServiceSwitch({
-    required String title,
-    required bool value,
-    required IconData icon,
-    required ValueChanged<bool> onChanged,
-  }) {
-    return SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      secondary: Icon(icon),
-      title: Text(title),
-      value: value,
-      onChanged: _isSaving ? null : onChanged,
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _updateServices({
-    bool? toilets,
-    bool? showers,
-    bool? restaurant,
-    bool? fuel,
-    bool? security,
-    bool? wifi,
-    bool? electricity,
-    bool? water,
+    ParkingServiceAvailability? toilets,
+    ParkingServiceAvailability? showers,
+    ParkingServiceAvailability? restaurant,
+    ParkingServiceAvailability? fuel,
+    ParkingServiceAvailability? security,
+    ParkingServiceAvailability? wifi,
+    ParkingServiceAvailability? electricity,
+    ParkingServiceAvailability? water,
   }) {
     setState(() {
       _services = ParkingServices(
@@ -198,28 +169,20 @@ class _EditParkingScreenState
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text(
-            l10n.parkingDeleteTitle,
-          ),
-          content: Text(
-            l10n.parkingDeleteConfirmation,
-          ),
+          title: Text(l10n.parkingDeleteTitle),
+          content: Text(l10n.parkingDeleteConfirmation),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(false);
               },
-              child: Text(
-                l10n.cancel,
-              ),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () {
                 Navigator.of(context).pop(true);
               },
-              child: Text(
-                l10n.delete,
-              ),
+              child: Text(l10n.delete),
             ),
           ],
         );
@@ -249,9 +212,7 @@ class _EditParkingScreenState
         return;
       }
 
-      _showMessage(
-        '${l10n.parkingDeleteFailed}: $error',
-      );
+      _showMessage('${l10n.parkingDeleteFailed}: $error');
     } finally {
       if (mounted) {
         setState(() {
@@ -266,11 +227,7 @@ class _EditParkingScreenState
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.editParkingTitle,
-        ),
-      ),
+      appBar: AppBar(title: Text(l10n.editParkingTitle)),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -283,14 +240,11 @@ class _EditParkingScreenState
                 textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
                   labelText: l10n.parkingName,
-                  prefixIcon: const Icon(
-                    Icons.local_parking,
-                  ),
+                  prefixIcon: const Icon(Icons.local_parking),
                   border: const OutlineInputBorder(),
                 ),
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return l10n.enterName;
                   }
 
@@ -304,21 +258,15 @@ class _EditParkingScreenState
                 initialValue: _facilityType,
                 decoration: InputDecoration(
                   labelText: l10n.parkingType,
-                  prefixIcon: const Icon(
-                    Icons.category_outlined,
-                  ),
+                  prefixIcon: const Icon(Icons.category_outlined),
                   border: const OutlineInputBorder(),
                 ),
-                items: ParkingFacilityType.values.map(
-                  (type) {
-                    return DropdownMenuItem<ParkingFacilityType>(
-                      value: type,
-                      child: Text(
-                        _facilityTypeLabel(type),
-                      ),
-                    );
-                  },
-                ).toList(),
+                items: ParkingFacilityType.values.map((type) {
+                  return DropdownMenuItem<ParkingFacilityType>(
+                    value: type,
+                    child: Text(_facilityTypeLabel(type)),
+                  );
+                }).toList(),
                 onChanged: _isSaving
                     ? null
                     : (value) {
@@ -336,21 +284,15 @@ class _EditParkingScreenState
 
               Text(
                 l10n.parkingLocation,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
 
               const SizedBox(height: 8),
 
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(
-                  Icons.location_on,
-                ),
-                title: Text(
-                  l10n.parkingLocation,
-                ),
+                leading: const Icon(Icons.location_on),
+                title: Text(l10n.parkingLocation),
                 subtitle: Text(
                   '${widget.parkingSpot.location.latitude.toStringAsFixed(5)}, '
                   '${widget.parkingSpot.location.longitude.toStringAsFixed(5)}',
@@ -361,98 +303,88 @@ class _EditParkingScreenState
 
               Text(
                 l10n.parkingServices,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
 
               const SizedBox(height: 8),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceToilets,
                 value: _services.toilets,
                 icon: Icons.wc,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    toilets: value,
-                  );
+                  _updateServices(toilets: value);
                 },
               ),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceShowers,
                 value: _services.showers,
                 icon: Icons.shower,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    showers: value,
-                  );
+                  _updateServices(showers: value);
                 },
               ),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceRestaurant,
                 value: _services.restaurant,
                 icon: Icons.restaurant,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    restaurant: value,
-                  );
+                  _updateServices(restaurant: value);
                 },
               ),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceFuel,
                 value: _services.fuel,
                 icon: Icons.local_gas_station,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    fuel: value,
-                  );
+                  _updateServices(fuel: value);
                 },
               ),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceSecurity,
                 value: _services.security,
                 icon: Icons.security,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    security: value,
-                  );
+                  _updateServices(security: value);
                 },
               ),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceWifi,
                 value: _services.wifi,
                 icon: Icons.wifi,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    wifi: value,
-                  );
+                  _updateServices(wifi: value);
                 },
               ),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceElectricity,
                 value: _services.electricity,
                 icon: Icons.electrical_services,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    electricity: value,
-                  );
+                  _updateServices(electricity: value);
                 },
               ),
 
-              _buildServiceSwitch(
+              ParkingServiceAvailabilitySelector(
                 title: l10n.parkingServiceWater,
                 value: _services.water,
                 icon: Icons.water_drop,
+                enabled: !_isSaving,
                 onChanged: (value) {
-                  _updateServices(
-                    water: value,
-                  );
+                  _updateServices(water: value);
                 },
               ),
 
@@ -461,25 +393,16 @@ class _EditParkingScreenState
               SizedBox(
                 height: 52,
                 child: FilledButton.icon(
-                  onPressed: _isSaving
-                      ? null
-                      : _submit,
+                  onPressed: _isSaving ? null : _submit,
                   icon: _isSaving
                       ? const SizedBox(
                           width: 20,
                           height: 20,
-                          child:
-                              CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
+                          child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Icon(
-                          Icons.save,
-                        ),
+                      : const Icon(Icons.save),
                   label: Text(
-                    _isSaving
-                        ? l10n.parkingSaving
-                        : l10n.parkingSaveChanges,
+                    _isSaving ? l10n.parkingSaving : l10n.parkingSaveChanges,
                   ),
                 ),
               ),
@@ -489,15 +412,9 @@ class _EditParkingScreenState
               SizedBox(
                 height: 52,
                 child: OutlinedButton.icon(
-                  onPressed: _isSaving
-                      ? null
-                      : _confirmDelete,
-                  icon: const Icon(
-                    Icons.delete_outline,
-                  ),
-                  label: Text(
-                    l10n.parkingDelete,
-                  ),
+                  onPressed: _isSaving ? null : _confirmDelete,
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(l10n.parkingDelete),
                 ),
               ),
 

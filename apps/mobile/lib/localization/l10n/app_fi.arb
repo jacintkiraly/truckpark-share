@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minuutit",
   "parkingSessionDurationInvalid": "Anna nollaa suurempi kesto. Minuuttien on oltava välillä 0–59.",
   "parkingSessionDurationConfirm": "Käytä kestoa",
-  "parkingSessionDurationNoPlannedEnd": "Päätän pysäköinnin manuaalisesti"
+  "parkingSessionDurationNoPlannedEnd": "Päätän pysäköinnin manuaalisesti",
+  "parkingServiceAvailable": "Saatavilla",
+  "parkingServiceUnavailable": "Ei saatavilla",
+  "parkingServiceUnknown": "Ei tietoja",
+  "parkingVerificationUnverified": "Ei vahvistettu",
+  "parkingVerificationCommunityUpdated": "Yhteis?n p?ivitt?m?",
+  "parkingVerificationDriverConfirmed": "Kuljettajan paikan p??ll? tarkistama",
+  "parkingVerificationOperatorConfirmed": "Pys?k?intialueen yll?pit?j?n vahvistama",
+  "parkingVerificationLegacyVerified": "Aiemmin vahvistettu"
 }

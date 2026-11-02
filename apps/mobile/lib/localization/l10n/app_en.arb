@@ -173,7 +173,6 @@
   "parkingTitle": "Parking",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
-  "close": "Close",
   "@parkingFreeSpaces": {
     "placeholders": {
       "free": {
@@ -189,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minutes",
   "parkingSessionDurationInvalid": "Enter a duration greater than zero. Minutes must be between 0 and 59.",
   "parkingSessionDurationConfirm": "Apply duration",
-  "parkingSessionDurationNoPlannedEnd": "I will close parking manually"
+  "parkingSessionDurationNoPlannedEnd": "I will close parking manually",
+  "parkingServiceAvailable": "Available",
+  "parkingServiceUnavailable": "Not available",
+  "parkingServiceUnknown": "No data",
+  "parkingVerificationUnverified": "Not verified",
+  "parkingVerificationCommunityUpdated": "Community updated",
+  "parkingVerificationDriverConfirmed": "Driver verified on site",
+  "parkingVerificationOperatorConfirmed": "Operator confirmed",
+  "parkingVerificationLegacyVerified": "Previously verified"
 }

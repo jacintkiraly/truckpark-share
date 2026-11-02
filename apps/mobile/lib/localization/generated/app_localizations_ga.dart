@@ -567,4 +567,31 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Cuirfidh mé deireadh leis an bpáirceáil de láimh';
+
+  @override
+  String get parkingServiceAvailable => 'Ar f?il';
+
+  @override
+  String get parkingServiceUnavailable => 'N?l ar f?il';
+
+  @override
+  String get parkingServiceUnknown => 'Gan sonra?';
+
+  @override
+  String get parkingVerificationUnverified => 'Neamhfh?oraithe';
+
+  @override
+  String get parkingVerificationCommunityUpdated =>
+      'Nuashonraithe ag an bpobal';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Deimhnithe ar an l?thair ag tiom?na?';
+
+  @override
+  String get parkingVerificationOperatorConfirmed =>
+      'Deimhnithe ag an oibreoir';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Deimhnithe roimhe seo';
 }

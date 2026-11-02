@@ -567,4 +567,29 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Stovėjimą baigsiu rankiniu būdu';
+
+  @override
+  String get parkingServiceAvailable => 'Prieinama';
+
+  @override
+  String get parkingServiceUnavailable => 'Neprieinama';
+
+  @override
+  String get parkingServiceUnknown => 'Duomen? n?ra';
+
+  @override
+  String get parkingVerificationUnverified => 'Nepatvirtinta';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Atnaujino bendruomen?';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Vairuotojas patikrino vietoje';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Patvirtino operatorius';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Patvirtinta anks?iau';
 }

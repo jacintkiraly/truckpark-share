@@ -562,4 +562,31 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Ik beëindig het parkeren handmatig';
+
+  @override
+  String get parkingServiceAvailable => 'Beschikbaar';
+
+  @override
+  String get parkingServiceUnavailable => 'Niet beschikbaar';
+
+  @override
+  String get parkingServiceUnknown => 'Geen gegevens';
+
+  @override
+  String get parkingVerificationUnverified => 'Niet geverifieerd';
+
+  @override
+  String get parkingVerificationCommunityUpdated =>
+      'Bijgewerkt door de gemeenschap';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Ter plaatse gecontroleerd door een chauffeur';
+
+  @override
+  String get parkingVerificationOperatorConfirmed =>
+      'Bevestigd door de exploitant';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Eerder geverifieerd';
 }

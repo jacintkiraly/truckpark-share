@@ -173,7 +173,6 @@
   "parkingTitle": "Páirceáil",
   "showPassword": "Taispeáin an pasfhocal",
   "hidePassword": "Folaigh an pasfhocal",
-  "close": "Dún",
   "@parkingFreeSpaces": {
     "placeholders": {
       "free": {
@@ -189,5 +188,13 @@
   "parkingSessionDurationMinutes": "Nóiméid",
   "parkingSessionDurationInvalid": "Cuir isteach fad níos mó ná nialas. Caithfidh na nóiméid a bheith idir 0 agus 59.",
   "parkingSessionDurationConfirm": "Cuir an fad i bhfeidhm",
-  "parkingSessionDurationNoPlannedEnd": "Cuirfidh mé deireadh leis an bpáirceáil de láimh"
+  "parkingSessionDurationNoPlannedEnd": "Cuirfidh mé deireadh leis an bpáirceáil de láimh",
+  "parkingServiceAvailable": "Ar f?il",
+  "parkingServiceUnavailable": "N?l ar f?il",
+  "parkingServiceUnknown": "Gan sonra?",
+  "parkingVerificationUnverified": "Neamhfh?oraithe",
+  "parkingVerificationCommunityUpdated": "Nuashonraithe ag an bpobal",
+  "parkingVerificationDriverConfirmed": "Deimhnithe ar an l?thair ag tiom?na?",
+  "parkingVerificationOperatorConfirmed": "Deimhnithe ag an oibreoir",
+  "parkingVerificationLegacyVerified": "Deimhnithe roimhe seo"
 }

@@ -564,4 +564,29 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Parkiranje bom zaključil ročno';
+
+  @override
+  String get parkingServiceAvailable => 'Na voljo';
+
+  @override
+  String get parkingServiceUnavailable => 'Ni na voljo';
+
+  @override
+  String get parkingServiceUnknown => 'Ni podatkov';
+
+  @override
+  String get parkingVerificationUnverified => 'Nepreverjeno';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Posodobila skupnost';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Na lokaciji preveril voznik';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Potrdil upravljavec';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Preverjeno ?e prej';
 }

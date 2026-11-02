@@ -553,4 +553,29 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get parkingSessionDurationNoPlannedEnd => 'Lõpetan parkimise käsitsi';
+
+  @override
+  String get parkingServiceAvailable => 'Saadaval';
+
+  @override
+  String get parkingServiceUnavailable => 'Pole saadaval';
+
+  @override
+  String get parkingServiceUnknown => 'Andmed puuduvad';
+
+  @override
+  String get parkingVerificationUnverified => 'Kontrollimata';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Kogukonna uuendatud';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Juhi poolt kohapeal kontrollitud';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Operaatori kinnitatud';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Varem kontrollitud';
 }

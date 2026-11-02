@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minuten",
   "parkingSessionDurationInvalid": "Gib eine Dauer größer als null ein. Minuten müssen zwischen 0 und 59 liegen.",
   "parkingSessionDurationConfirm": "Dauer übernehmen",
-  "parkingSessionDurationNoPlannedEnd": "Ich beende das Parken manuell"
+  "parkingSessionDurationNoPlannedEnd": "Ich beende das Parken manuell",
+  "parkingServiceAvailable": "Verf?gbar",
+  "parkingServiceUnavailable": "Nicht verf?gbar",
+  "parkingServiceUnknown": "Keine Daten",
+  "parkingVerificationUnverified": "Nicht verifiziert",
+  "parkingVerificationCommunityUpdated": "Von der Community aktualisiert",
+  "parkingVerificationDriverConfirmed": "Vor Ort von einem Fahrer gepr?ft",
+  "parkingVerificationOperatorConfirmed": "Vom Betreiber best?tigt",
+  "parkingVerificationLegacyVerified": "Zuvor verifiziert"
 }

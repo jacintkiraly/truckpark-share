@@ -560,4 +560,29 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Jag avslutar parkeringen manuellt';
+
+  @override
+  String get parkingServiceAvailable => 'Tillg?nglig';
+
+  @override
+  String get parkingServiceUnavailable => 'Inte tillg?nglig';
+
+  @override
+  String get parkingServiceUnknown => 'Inga uppgifter';
+
+  @override
+  String get parkingVerificationUnverified => 'Inte verifierad';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Uppdaterad av gemenskapen';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Kontrollerad p? plats av en f?rare';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Bekr?ftad av operat?ren';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Tidigare verifierad';
 }

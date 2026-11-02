@@ -561,4 +561,29 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get parkingSessionDurationNoPlannedEnd => 'Stāvēšanu beigšu manuāli';
+
+  @override
+  String get parkingServiceAvailable => 'Pieejams';
+
+  @override
+  String get parkingServiceUnavailable => 'Nav pieejams';
+
+  @override
+  String get parkingServiceUnknown => 'Nav datu';
+
+  @override
+  String get parkingVerificationUnverified => 'Nav p?rbaud?ts';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Atjaunin?jusi kopiena';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Vad?t?js p?rbaud?jis uz vietas';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Apstiprin?jis operators';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Iepriek? p?rbaud?ts';
 }

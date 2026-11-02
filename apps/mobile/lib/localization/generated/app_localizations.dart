@@ -1179,6 +1179,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I will close parking manually'**
   String get parkingSessionDurationNoPlannedEnd;
+
+  /// No description provided for @parkingServiceAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get parkingServiceAvailable;
+
+  /// No description provided for @parkingServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get parkingServiceUnavailable;
+
+  /// No description provided for @parkingServiceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get parkingServiceUnknown;
+
+  /// No description provided for @parkingVerificationUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified'**
+  String get parkingVerificationUnverified;
+
+  /// No description provided for @parkingVerificationCommunityUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Community updated'**
+  String get parkingVerificationCommunityUpdated;
+
+  /// No description provided for @parkingVerificationDriverConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver verified on site'**
+  String get parkingVerificationDriverConfirmed;
+
+  /// No description provided for @parkingVerificationOperatorConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator confirmed'**
+  String get parkingVerificationOperatorConfirmed;
+
+  /// No description provided for @parkingVerificationLegacyVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously verified'**
+  String get parkingVerificationLegacyVerified;
 }
 
 class _AppLocalizationsDelegate

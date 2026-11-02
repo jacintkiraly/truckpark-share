@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minutid",
   "parkingSessionDurationInvalid": "Sisesta nullist suurem kestus. Minutid peavad olema vahemikus 0–59.",
   "parkingSessionDurationConfirm": "Rakenda kestus",
-  "parkingSessionDurationNoPlannedEnd": "Lõpetan parkimise käsitsi"
+  "parkingSessionDurationNoPlannedEnd": "Lõpetan parkimise käsitsi",
+  "parkingServiceAvailable": "Saadaval",
+  "parkingServiceUnavailable": "Pole saadaval",
+  "parkingServiceUnknown": "Andmed puuduvad",
+  "parkingVerificationUnverified": "Kontrollimata",
+  "parkingVerificationCommunityUpdated": "Kogukonna uuendatud",
+  "parkingVerificationDriverConfirmed": "Juhi poolt kohapeal kontrollitud",
+  "parkingVerificationOperatorConfirmed": "Operaatori kinnitatud",
+  "parkingVerificationLegacyVerified": "Varem kontrollitud"
 }

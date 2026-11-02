@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minutter",
   "parkingSessionDurationInvalid": "Angiv en varighed større end nul. Minutter skal være mellem 0 og 59.",
   "parkingSessionDurationConfirm": "Anvend varighed",
-  "parkingSessionDurationNoPlannedEnd": "Jeg afslutter parkeringen manuelt"
+  "parkingSessionDurationNoPlannedEnd": "Jeg afslutter parkeringen manuelt",
+  "parkingServiceAvailable": "Tilg?ngelig",
+  "parkingServiceUnavailable": "Ikke tilg?ngelig",
+  "parkingServiceUnknown": "Ingen data",
+  "parkingVerificationUnverified": "Ikke verificeret",
+  "parkingVerificationCommunityUpdated": "Opdateret af f?llesskabet",
+  "parkingVerificationDriverConfirmed": "Kontrolleret p? stedet af en chauff?r",
+  "parkingVerificationOperatorConfirmed": "Bekr?ftet af operat?ren",
+  "parkingVerificationLegacyVerified": "Tidligere verificeret"
 }

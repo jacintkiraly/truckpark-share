@@ -568,4 +568,30 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Se ntemm il-parkeġġ manwalment';
+
+  @override
+  String get parkingServiceAvailable => 'Disponibbli';
+
+  @override
+  String get parkingServiceUnavailable => 'Mhux disponibbli';
+
+  @override
+  String get parkingServiceUnknown => 'Ebda dejta';
+
+  @override
+  String get parkingVerificationUnverified => 'Mhux ivverifikat';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'A??ornat mill-komunit?';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'I??ekkjat fuq il-post minn sewwieq';
+
+  @override
+  String get parkingVerificationOperatorConfirmed =>
+      'Ikkonfermat mill-operatur';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Ivverifikat qabel';
 }

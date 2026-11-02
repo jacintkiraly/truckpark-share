@@ -6,10 +6,12 @@ import '../../../map/controllers/location_controller.dart';
 import '../../../map/models/location_status.dart';
 import '../../domain/entities/parking_spot.dart';
 import '../../domain/enums/parking_facility_type.dart';
+import '../../domain/enums/parking_service_availability.dart';
 import '../../domain/value_objects/parking_location.dart';
 import '../../domain/value_objects/parking_services.dart';
 import '../../domain/value_objects/parking_source.dart';
 import '../../domain/value_objects/parking_verification.dart';
+import '../widgets/parking_service_availability_selector.dart';
 import '../providers/parking_provider.dart';
 
 class AddParkingScreen extends ConsumerStatefulWidget {
@@ -25,17 +27,16 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
 
   final LocationController _locationController = LocationController();
 
-  ParkingFacilityType _selectedFacilityType =
-    ParkingFacilityType.parking;
+  ParkingFacilityType _selectedFacilityType = ParkingFacilityType.parking;
 
-  bool _toilets = false;
-  bool _showers = false;
-  bool _restaurant = false;
-  bool _fuel = false;
-  bool _security = false;
-  bool _wifi = false;
-  bool _electricity = false;
-  bool _water = false;
+  ParkingServiceAvailability _toilets = ParkingServiceAvailability.unknown;
+  ParkingServiceAvailability _showers = ParkingServiceAvailability.unknown;
+  ParkingServiceAvailability _restaurant = ParkingServiceAvailability.unknown;
+  ParkingServiceAvailability _fuel = ParkingServiceAvailability.unknown;
+  ParkingServiceAvailability _security = ParkingServiceAvailability.unknown;
+  ParkingServiceAvailability _wifi = ParkingServiceAvailability.unknown;
+  ParkingServiceAvailability _electricity = ParkingServiceAvailability.unknown;
+  ParkingServiceAvailability _water = ParkingServiceAvailability.unknown;
 
   bool _isSaving = false;
 
@@ -60,11 +61,9 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
 
       final l10n = AppLocalizations.of(context)!;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.parkingLocationRequired),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.parkingLocationRequired)));
 
       return;
     }
@@ -100,12 +99,7 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
           water: _water,
         ),
 
-        source: const ParkingSource(
-          provider: 'TruckPark Share',
-          dataset: 'community',
-          datasetVersion: '1',
-          sourceType: 'community',
-        ),
+        source: const ParkingSource.truckParkShareCommunity(),
 
         verification: const ParkingVerification(),
       );
@@ -118,11 +112,9 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
         return;
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.parkingSaveSuccess),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.parkingSaveSuccess)));
 
       Navigator.of(context).pop();
     } catch (e) {
@@ -130,11 +122,9 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
         return;
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.parkingSaveFailed),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.parkingSaveFailed)));
     } finally {
       if (mounted) {
         setState(() {
@@ -144,41 +134,26 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
     }
   }
 
-  String _facilityTypeLabel(
-  ParkingFacilityType type,
-) {
-  switch (type) {
-    case ParkingFacilityType.parking:
-      return 'Parking';
+  String _facilityTypeLabel(ParkingFacilityType type) {
+    switch (type) {
+      case ParkingFacilityType.parking:
+        return 'Parking';
 
-    case ParkingFacilityType.fueling:
-      return 'Fueling';
+      case ParkingFacilityType.fueling:
+        return 'Fueling';
 
-    case ParkingFacilityType.restArea:
-      return 'Rest Area';
+      case ParkingFacilityType.restArea:
+        return 'Rest Area';
 
-    case ParkingFacilityType.truckStopAndRestArea:
-      return 'Truck Stop / Rest Area';
+      case ParkingFacilityType.truckStopAndRestArea:
+        return 'Truck Stop / Rest Area';
 
-    case ParkingFacilityType.fuelingAndTruckStop:
-      return 'Fueling / Truck Stop';
+      case ParkingFacilityType.fuelingAndTruckStop:
+        return 'Fueling / Truck Stop';
 
-    case ParkingFacilityType.parkingAndRestArea:
-      return 'Parking / Rest Area';
-  }
-}
-
-  Widget _buildServiceSwitch({
-    required String title,
-    required bool value,
-    required ValueChanged<bool> onChanged,
-  }) {
-    return SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(title),
-      value: value,
-      onChanged: _isSaving ? null : onChanged,
-    );
+      case ParkingFacilityType.parkingAndRestArea:
+        return 'Parking / Rest Area';
+    }
   }
 
   @override
@@ -189,9 +164,7 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
     final location = _locationController.location;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.addParking),
-      ),
+      appBar: AppBar(title: Text(l10n.addParking)),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -226,9 +199,7 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               items: ParkingFacilityType.values.map((type) {
                 return DropdownMenuItem<ParkingFacilityType>(
                   value: type,
-                  child: Text(
-                    _facilityTypeLabel(type)
-                  ),
+                  child: Text(_facilityTypeLabel(type)),
                 );
               }).toList(),
               onChanged: _isSaving
@@ -259,18 +230,11 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      _locationStatusText(
-                        l10n,
-                        locationStatus,
-                      ),
-                    ),
+                    Text(_locationStatusText(l10n, locationStatus)),
 
                     if (location != null) ...[
                       const SizedBox(height: 12),
-                      Text(
-                        '${location.latitude}, ${location.longitude}',
-                      ),
+                      Text('${location.latitude}, ${location.longitude}'),
                     ],
 
                     const SizedBox(height: 12),
@@ -279,8 +243,7 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
                       onPressed: _isSaving
                           ? null
                           : () async {
-                              await _locationController
-                                  .loadCurrentLocation();
+                              await _locationController.loadCurrentLocation();
 
                               if (mounted) {
                                 setState(() {});
@@ -303,9 +266,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
 
             const SizedBox(height: 8),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceToilets,
               value: _toilets,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _toilets = value;
@@ -313,9 +277,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               },
             ),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceShowers,
               value: _showers,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _showers = value;
@@ -323,9 +288,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               },
             ),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceRestaurant,
               value: _restaurant,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _restaurant = value;
@@ -333,9 +299,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               },
             ),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceFuel,
               value: _fuel,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _fuel = value;
@@ -343,9 +310,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               },
             ),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceSecurity,
               value: _security,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _security = value;
@@ -353,9 +321,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               },
             ),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceWifi,
               value: _wifi,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _wifi = value;
@@ -363,9 +332,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               },
             ),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceElectricity,
               value: _electricity,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _electricity = value;
@@ -373,9 +343,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
               },
             ),
 
-            _buildServiceSwitch(
+            ParkingServiceAvailabilitySelector(
               title: l10n.parkingServiceWater,
               value: _water,
+              enabled: !_isSaving,
               onChanged: (value) {
                 setState(() {
                   _water = value;
@@ -393,14 +364,10 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                        ),
+                        child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.add),
-                label: Text(
-                  _isSaving ? l10n.parkingSaving : l10n.addParking,
-                ),
+                label: Text(_isSaving ? l10n.parkingSaving : l10n.addParking),
               ),
             ),
           ],
@@ -409,10 +376,7 @@ class _AddParkingScreenState extends ConsumerState<AddParkingScreen> {
     );
   }
 
-  String _locationStatusText(
-    AppLocalizations l10n,
-    LocationStatus status,
-  ) {
+  String _locationStatusText(AppLocalizations l10n, LocationStatus status) {
     switch (status) {
       case LocationStatus.initial:
         return l10n.locationLoading;

@@ -561,4 +561,30 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Időtartam nélkül, kézzel zárom le';
+
+  @override
+  String get parkingServiceAvailable => 'El?rhet?';
+
+  @override
+  String get parkingServiceUnavailable => 'Nem el?rhet?';
+
+  @override
+  String get parkingServiceUnknown => 'Nincs adat';
+
+  @override
+  String get parkingVerificationUnverified => 'Nem ellen?rz?tt';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'K?z?ss?g ?ltal friss?tve';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Sof?r ?ltal helysz?nen ellen?rizve';
+
+  @override
+  String get parkingVerificationOperatorConfirmed =>
+      '?zemeltet? ?ltal meger?s?tve';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Kor?bban ellen?rz?tt';
 }

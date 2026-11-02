@@ -559,4 +559,28 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get parkingSessionDurationNoPlannedEnd => 'Parkování ukončím ručně';
+
+  @override
+  String get parkingServiceAvailable => 'Dostupn?';
+
+  @override
+  String get parkingServiceUnavailable => 'Nedostupn?';
+
+  @override
+  String get parkingServiceUnknown => 'Bez ?daj?';
+
+  @override
+  String get parkingVerificationUnverified => 'Neov??eno';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Aktualizov?no komunitou';
+
+  @override
+  String get parkingVerificationDriverConfirmed => 'Ov??eno ?idi?em na m?st?';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Potvrzeno provozovatelem';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'D??ve ov??eno';
 }

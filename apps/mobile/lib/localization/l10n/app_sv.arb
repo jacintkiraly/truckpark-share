@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minuter",
   "parkingSessionDurationInvalid": "Ange en varaktighet längre än noll. Minuter måste vara mellan 0 och 59.",
   "parkingSessionDurationConfirm": "Använd varaktighet",
-  "parkingSessionDurationNoPlannedEnd": "Jag avslutar parkeringen manuellt"
+  "parkingSessionDurationNoPlannedEnd": "Jag avslutar parkeringen manuellt",
+  "parkingServiceAvailable": "Tillg?nglig",
+  "parkingServiceUnavailable": "Inte tillg?nglig",
+  "parkingServiceUnknown": "Inga uppgifter",
+  "parkingVerificationUnverified": "Inte verifierad",
+  "parkingVerificationCommunityUpdated": "Uppdaterad av gemenskapen",
+  "parkingVerificationDriverConfirmed": "Kontrollerad p? plats av en f?rare",
+  "parkingVerificationOperatorConfirmed": "Bekr?ftad av operat?ren",
+  "parkingVerificationLegacyVerified": "Tidigare verifierad"
 }

@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minuten",
   "parkingSessionDurationInvalid": "Voer een duur groter dan nul in. Minuten moeten tussen 0 en 59 liggen.",
   "parkingSessionDurationConfirm": "Duur toepassen",
-  "parkingSessionDurationNoPlannedEnd": "Ik beëindig het parkeren handmatig"
+  "parkingSessionDurationNoPlannedEnd": "Ik beëindig het parkeren handmatig",
+  "parkingServiceAvailable": "Beschikbaar",
+  "parkingServiceUnavailable": "Niet beschikbaar",
+  "parkingServiceUnknown": "Geen gegevens",
+  "parkingVerificationUnverified": "Niet geverifieerd",
+  "parkingVerificationCommunityUpdated": "Bijgewerkt door de gemeenschap",
+  "parkingVerificationDriverConfirmed": "Ter plaatse gecontroleerd door een chauffeur",
+  "parkingVerificationOperatorConfirmed": "Bevestigd door de exploitant",
+  "parkingVerificationLegacyVerified": "Eerder geverifieerd"
 }

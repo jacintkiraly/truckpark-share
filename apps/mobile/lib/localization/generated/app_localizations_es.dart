@@ -571,4 +571,31 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Cerraré el estacionamiento manualmente';
+
+  @override
+  String get parkingServiceAvailable => 'Disponible';
+
+  @override
+  String get parkingServiceUnavailable => 'No disponible';
+
+  @override
+  String get parkingServiceUnknown => 'Sin datos';
+
+  @override
+  String get parkingVerificationUnverified => 'Sin verificar';
+
+  @override
+  String get parkingVerificationCommunityUpdated =>
+      'Actualizado por la comunidad';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Verificado in situ por un conductor';
+
+  @override
+  String get parkingVerificationOperatorConfirmed =>
+      'Confirmado por el operador';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Verificado anteriormente';
 }

@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minute",
   "parkingSessionDurationInvalid": "Unesite trajanje veće od nule. Minute moraju biti između 0 i 59.",
   "parkingSessionDurationConfirm": "Primijeni trajanje",
-  "parkingSessionDurationNoPlannedEnd": "Ručno ću završiti parkiranje"
+  "parkingSessionDurationNoPlannedEnd": "Ručno ću završiti parkiranje",
+  "parkingServiceAvailable": "Dostupno",
+  "parkingServiceUnavailable": "Nije dostupno",
+  "parkingServiceUnknown": "Nema podataka",
+  "parkingVerificationUnverified": "Nije potvr?eno",
+  "parkingVerificationCommunityUpdated": "A?urirala zajednica",
+  "parkingVerificationDriverConfirmed": "Voza? provjerio na lokaciji",
+  "parkingVerificationOperatorConfirmed": "Potvrdio operater",
+  "parkingVerificationLegacyVerified": "Ranije potvr?eno"
 }

@@ -560,4 +560,29 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Jeg afslutter parkeringen manuelt';
+
+  @override
+  String get parkingServiceAvailable => 'Tilg?ngelig';
+
+  @override
+  String get parkingServiceUnavailable => 'Ikke tilg?ngelig';
+
+  @override
+  String get parkingServiceUnknown => 'Ingen data';
+
+  @override
+  String get parkingVerificationUnverified => 'Ikke verificeret';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Opdateret af f?llesskabet';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Kontrolleret p? stedet af en chauff?r';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Bekr?ftet af operat?ren';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Tidligere verificeret';
 }

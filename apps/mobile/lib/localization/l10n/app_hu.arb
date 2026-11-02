@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Perc",
   "parkingSessionDurationInvalid": "Adj meg nullánál nagyobb időtartamot. A perc értéke 0 és 59 közé essen.",
   "parkingSessionDurationConfirm": "Időtartam beállítása",
-  "parkingSessionDurationNoPlannedEnd": "Időtartam nélkül, kézzel zárom le"
+  "parkingSessionDurationNoPlannedEnd": "Időtartam nélkül, kézzel zárom le",
+  "parkingServiceAvailable": "El?rhet?",
+  "parkingServiceUnavailable": "Nem el?rhet?",
+  "parkingServiceUnknown": "Nincs adat",
+  "parkingVerificationUnverified": "Nem ellen?rz?tt",
+  "parkingVerificationCommunityUpdated": "K?z?ss?g ?ltal friss?tve",
+  "parkingVerificationDriverConfirmed": "Sof?r ?ltal helysz?nen ellen?rizve",
+  "parkingVerificationOperatorConfirmed": "?zemeltet? ?ltal meger?s?tve",
+  "parkingVerificationLegacyVerified": "Kor?bban ellen?rz?tt"
 }

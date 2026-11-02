@@ -2,6 +2,7 @@ import '../../domain/entities/parking_spot.dart';
 import '../../domain/enums/parking_facility_type.dart';
 import '../../domain/enums/parking_intensity.dart';
 import '../../domain/enums/parking_truck_confidence.dart';
+import '../../domain/enums/parking_source_reliability.dart';
 import '../../domain/value_objects/parking_context.dart';
 import '../../domain/value_objects/parking_infrastructure.dart';
 import '../../domain/value_objects/parking_location.dart';
@@ -36,65 +37,48 @@ class FraunhoferParkingMapper {
     return ParkingSpot(
       id: id,
       name: '',
-      location: ParkingLocation(
-        latitude: latitude,
-        longitude: longitude,
-      ),
+      location: ParkingLocation(latitude: latitude, longitude: longitude),
       countryCode: countryCode,
       facilityType: facilityType,
       totalAreaM2: _optionalDouble(row, 'totalArea_m2'),
       infrastructure: ParkingInfrastructure(
-        evFastChargingWithin1Km:
-            _boolean(row, 'infra_EVFC_bool'),
-        gridSubstationWithin1Km:
-            _boolean(row, 'infra_Grid_bool'),
+        evFastChargingWithin1Km: _boolean(row, 'infra_EVFC_bool'),
+        gridSubstationWithin1Km: _boolean(row, 'infra_Grid_bool'),
       ),
       context: ParkingContext(
         landCover: _optionalString(row, 'lc_LandCoverInfo'),
         freightHub: _boolean(row, 'lc_FreightHub_bool'),
-        freightHubWithin1Km:
-            _boolean(row, 'lc_FreightHub_w1km_bool'),
+        freightHubWithin1Km: _boolean(row, 'lc_FreightHub_w1km_bool'),
         urbanisation: _optionalString(row, 'lc_Urbanisation'),
-        urbanNodeWithin5Km:
-            _boolean(row, 'tenT_UrbanNode_w5km_bool'),
-        nearestUrbanNodeName:
-            _optionalString(row, 'tenT_UrbanNode_w5km_name'),
+        urbanNodeWithin5Km: _boolean(row, 'tenT_UrbanNode_w5km_bool'),
+        nearestUrbanNodeName: _optionalString(row, 'tenT_UrbanNode_w5km_name'),
       ),
       networkContext: ParkingNetworkContext(
-        tenTCoreWithin2Km:
-            _boolean(row, 'tenT_CoreN_w2km_bool'),
-        tenTCoreDistanceKm:
-            _optionalDouble(row, 'tenT_CoreN_minDist_km'),
-        tenTCoreRoadName:
-            _optionalString(row, 'tenT_CoreN_roadName'),
-        tenTComprehensiveWithin2Km:
-            _boolean(row, 'tenT_CompN_w2km_bool'),
-        tenTComprehensiveDistanceKm:
-            _optionalDouble(row, 'tenT_CompN_minDist_km'),
-        tenTComprehensiveRoadName:
-            _optionalString(row, 'tenT_CompN_roadName'),
-        tenTTotalDistanceKm:
-            _optionalDouble(row, 'tenT_TotalN_minDist_km'),
+        tenTCoreWithin2Km: _boolean(row, 'tenT_CoreN_w2km_bool'),
+        tenTCoreDistanceKm: _optionalDouble(row, 'tenT_CoreN_minDist_km'),
+        tenTCoreRoadName: _optionalString(row, 'tenT_CoreN_roadName'),
+        tenTComprehensiveWithin2Km: _boolean(row, 'tenT_CompN_w2km_bool'),
+        tenTComprehensiveDistanceKm: _optionalDouble(
+          row,
+          'tenT_CompN_minDist_km',
+        ),
+        tenTComprehensiveRoadName: _optionalString(row, 'tenT_CompN_roadName'),
+        tenTTotalDistanceKm: _optionalDouble(row, 'tenT_TotalN_minDist_km'),
       ),
       truckContext: ParkingTruckContext(
-        nearbyIntensity:
-            _optionalIntensity(row, 'score_TrucksNearby'),
-        serviceAreaIntensity:
-            _optionalIntensity(row, 'score_TrucksTotal'),
+        nearbyIntensity: _optionalIntensity(row, 'score_TrucksNearby'),
+        serviceAreaIntensity: _optionalIntensity(row, 'score_TrucksTotal'),
       ),
       source: ParkingSource(
         provider: 'Fraunhofer',
         dataset: 'European Truck Parking Locations',
         datasetVersion: 'v04',
         sourceType: _optionalString(row, 'source'),
+        reliability: ParkingSourceReliability.researchDataset,
       ),
-      verification: const ParkingVerification(
-        verified: false,
-      ),
-      safeAndSecureTruckParkingArea:
-          _optionalBool(row, 'label_SSTPA'),
-      truckParkingConfidence:
-          _optionalTruckConfidence(row, 'label_TPC'),
+      verification: const ParkingVerification(verified: false),
+      safeAndSecureTruckParkingArea: _optionalBool(row, 'label_SSTPA'),
+      truckParkingConfidence: _optionalTruckConfidence(row, 'label_TPC'),
     );
   }
 
@@ -113,15 +97,11 @@ class FraunhoferParkingMapper {
       case 'Parking / Rest Area':
         return ParkingFacilityType.parkingAndRestArea;
       default:
-        throw FormatException(
-          'Unknown Fraunhofer facility type: "$value".',
-        );
+        throw FormatException('Unknown Fraunhofer facility type: "$value".');
     }
   }
 
-  String _facilityTypeCanonicalValue(
-    ParkingFacilityType type,
-  ) {
+  String _facilityTypeCanonicalValue(ParkingFacilityType type) {
     switch (type) {
       case ParkingFacilityType.parking:
         return 'parking';
@@ -138,25 +118,17 @@ class FraunhoferParkingMapper {
     }
   }
 
-  String _requiredString(
-    Map<String, dynamic> row,
-    String field,
-  ) {
+  String _requiredString(Map<String, dynamic> row, String field) {
     final value = row[field];
 
     if (value == null || value.toString().trim().isEmpty) {
-      throw FormatException(
-        'Fraunhofer field "$field" is required.',
-      );
+      throw FormatException('Fraunhofer field "$field" is required.');
     }
 
     return value.toString().trim();
   }
 
-  String? _optionalString(
-    Map<String, dynamic> row,
-    String field,
-  ) {
+  String? _optionalString(Map<String, dynamic> row, String field) {
     final value = row[field];
 
     if (value == null || value.toString().trim().isEmpty) {
@@ -166,10 +138,7 @@ class FraunhoferParkingMapper {
     return value.toString().trim();
   }
 
-  double _requiredDouble(
-    Map<String, dynamic> row,
-    String field,
-  ) {
+  double _requiredDouble(Map<String, dynamic> row, String field) {
     final value = row[field];
 
     if (value is num) {
@@ -189,10 +158,7 @@ class FraunhoferParkingMapper {
     );
   }
 
-  double? _optionalDouble(
-    Map<String, dynamic> row,
-    String field,
-  ) {
+  double? _optionalDouble(Map<String, dynamic> row, String field) {
     final value = row[field];
 
     if (value == null) {
@@ -210,10 +176,7 @@ class FraunhoferParkingMapper {
     return null;
   }
 
-  bool _boolean(
-    Map<String, dynamic> row,
-    String field,
-  ) {
+  bool _boolean(Map<String, dynamic> row, String field) {
     final value = row[field];
 
     if (value is bool) {
@@ -232,10 +195,7 @@ class FraunhoferParkingMapper {
     return false;
   }
 
-  bool? _optionalBool(
-    Map<String, dynamic> row,
-    String field,
-  ) {
+  bool? _optionalBool(Map<String, dynamic> row, String field) {
     final value = row[field];
 
     if (value is bool) {
@@ -254,10 +214,7 @@ class FraunhoferParkingMapper {
     return null;
   }
 
-  ParkingIntensity? _optionalIntensity(
-    Map<String, dynamic> row,
-    String field,
-  ) {
+  ParkingIntensity? _optionalIntensity(Map<String, dynamic> row, String field) {
     final value = _optionalString(row, field);
 
     if (value == null) {

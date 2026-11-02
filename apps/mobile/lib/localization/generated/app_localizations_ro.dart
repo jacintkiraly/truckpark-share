@@ -568,4 +568,29 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Voi încheia parcarea manual';
+
+  @override
+  String get parkingServiceAvailable => 'Disponibil';
+
+  @override
+  String get parkingServiceUnavailable => 'Indisponibil';
+
+  @override
+  String get parkingServiceUnknown => 'F?r? date';
+
+  @override
+  String get parkingVerificationUnverified => 'Neverificat';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Actualizat de comunitate';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Verificat la fa?a locului de un ?ofer';
+
+  @override
+  String get parkingVerificationOperatorConfirmed => 'Confirmat de operator';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Verificat anterior';
 }

@@ -562,4 +562,31 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Park etmeyi elle sonlandıracağım';
+
+  @override
+  String get parkingServiceAvailable => 'Mevcut';
+
+  @override
+  String get parkingServiceUnavailable => 'Mevcut de?il';
+
+  @override
+  String get parkingServiceUnknown => 'Veri yok';
+
+  @override
+  String get parkingVerificationUnverified => 'Do?rulanmad?';
+
+  @override
+  String get parkingVerificationCommunityUpdated =>
+      'Topluluk taraf?ndan g?ncellendi';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'S?r?c? taraf?ndan yerinde do?ruland?';
+
+  @override
+  String get parkingVerificationOperatorConfirmed =>
+      '??letmeci taraf?ndan onayland?';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Daha ?nce do?ruland?';
 }

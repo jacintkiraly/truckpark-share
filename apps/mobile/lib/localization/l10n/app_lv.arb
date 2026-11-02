@@ -173,7 +173,6 @@
   "parkingTitle": "Stāvvieta",
   "showPassword": "Rādīt paroli",
   "hidePassword": "Paslēpt paroli",
-  "close": "Aizvērt",
   "@parkingFreeSpaces": {
     "placeholders": {
       "free": {
@@ -189,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minūtes",
   "parkingSessionDurationInvalid": "Ievadiet ilgumu, kas ir lielāks par nulli. Minūtēm jābūt no 0 līdz 59.",
   "parkingSessionDurationConfirm": "Lietot ilgumu",
-  "parkingSessionDurationNoPlannedEnd": "Stāvēšanu beigšu manuāli"
+  "parkingSessionDurationNoPlannedEnd": "Stāvēšanu beigšu manuāli",
+  "parkingServiceAvailable": "Pieejams",
+  "parkingServiceUnavailable": "Nav pieejams",
+  "parkingServiceUnknown": "Nav datu",
+  "parkingVerificationUnverified": "Nav p?rbaud?ts",
+  "parkingVerificationCommunityUpdated": "Atjaunin?jusi kopiena",
+  "parkingVerificationDriverConfirmed": "Vad?t?js p?rbaud?jis uz vietas",
+  "parkingVerificationOperatorConfirmed": "Apstiprin?jis operators",
+  "parkingVerificationLegacyVerified": "Iepriek? p?rbaud?ts"
 }

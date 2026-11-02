@@ -188,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minúty",
   "parkingSessionDurationInvalid": "Zadajte trvanie dlhšie ako nula. Počet minút musí byť od 0 do 59.",
   "parkingSessionDurationConfirm": "Použiť trvanie",
-  "parkingSessionDurationNoPlannedEnd": "Parkovanie ukončím ručne"
+  "parkingSessionDurationNoPlannedEnd": "Parkovanie ukončím ručne",
+  "parkingServiceAvailable": "Dostupn?",
+  "parkingServiceUnavailable": "Nedostupn?",
+  "parkingServiceUnknown": "Bez ?dajov",
+  "parkingVerificationUnverified": "Neoveren?",
+  "parkingVerificationCommunityUpdated": "Aktualizovan? komunitou",
+  "parkingVerificationDriverConfirmed": "Overen? vodi?om na mieste",
+  "parkingVerificationOperatorConfirmed": "Potvrden? prev?dzkovate?om",
+  "parkingVerificationLegacyVerified": "Predt?m overen?"
 }

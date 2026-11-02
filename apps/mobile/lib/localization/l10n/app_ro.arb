@@ -173,7 +173,6 @@
   "parkingTitle": "Parcare",
   "showPassword": "Afișați parola",
   "hidePassword": "Ascundeți parola",
-  "close": "Închideți",
   "@parkingFreeSpaces": {
     "placeholders": {
       "free": {
@@ -189,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minute",
   "parkingSessionDurationInvalid": "Introdu o durată mai mare decât zero. Minutele trebuie să fie între 0 și 59.",
   "parkingSessionDurationConfirm": "Aplică durata",
-  "parkingSessionDurationNoPlannedEnd": "Voi încheia parcarea manual"
+  "parkingSessionDurationNoPlannedEnd": "Voi încheia parcarea manual",
+  "parkingServiceAvailable": "Disponibil",
+  "parkingServiceUnavailable": "Indisponibil",
+  "parkingServiceUnknown": "F?r? date",
+  "parkingVerificationUnverified": "Neverificat",
+  "parkingVerificationCommunityUpdated": "Actualizat de comunitate",
+  "parkingVerificationDriverConfirmed": "Verificat la fa?a locului de un ?ofer",
+  "parkingVerificationOperatorConfirmed": "Confirmat de operator",
+  "parkingVerificationLegacyVerified": "Verificat anterior"
 }

@@ -173,7 +173,6 @@
   "parkingTitle": "Stovėjimo aikštelė",
   "showPassword": "Rodyti slaptažodį",
   "hidePassword": "Slėpti slaptažodį",
-  "close": "Uždaryti",
   "@parkingFreeSpaces": {
     "placeholders": {
       "free": {
@@ -189,5 +188,13 @@
   "parkingSessionDurationMinutes": "Minutės",
   "parkingSessionDurationInvalid": "Įveskite ilgesnę nei nulis trukmę. Minutės turi būti nuo 0 iki 59.",
   "parkingSessionDurationConfirm": "Taikyti trukmę",
-  "parkingSessionDurationNoPlannedEnd": "Stovėjimą baigsiu rankiniu būdu"
+  "parkingSessionDurationNoPlannedEnd": "Stovėjimą baigsiu rankiniu būdu",
+  "parkingServiceAvailable": "Prieinama",
+  "parkingServiceUnavailable": "Neprieinama",
+  "parkingServiceUnknown": "Duomen? n?ra",
+  "parkingVerificationUnverified": "Nepatvirtinta",
+  "parkingVerificationCommunityUpdated": "Atnaujino bendruomen?",
+  "parkingVerificationDriverConfirmed": "Vairuotojas patikrino vietoje",
+  "parkingVerificationOperatorConfirmed": "Patvirtino operatorius",
+  "parkingVerificationLegacyVerified": "Patvirtinta anks?iau"
 }

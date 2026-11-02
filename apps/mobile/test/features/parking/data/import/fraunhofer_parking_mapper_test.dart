@@ -3,6 +3,7 @@ import 'package:truckpark_share/features/parking/data/import/fraunhofer_parking_
 import 'package:truckpark_share/features/parking/domain/enums/parking_facility_type.dart';
 import 'package:truckpark_share/features/parking/domain/enums/parking_intensity.dart';
 import 'package:truckpark_share/features/parking/domain/enums/parking_truck_confidence.dart';
+import 'package:truckpark_share/features/parking/domain/enums/parking_source_reliability.dart';
 
 void main() {
   const mapper = FraunhoferParkingMapper();
@@ -42,10 +43,7 @@ void main() {
 
       expect(spot.name, isEmpty);
 
-      expect(
-        spot.facilityType,
-        ParkingFacilityType.parking,
-      );
+      expect(spot.facilityType, ParkingFacilityType.parking);
 
       expect(spot.countryCode, 'NL');
 
@@ -54,100 +52,47 @@ void main() {
 
       expect(spot.totalAreaM2, 22982);
 
-      expect(
-        spot.infrastructure?.evFastChargingWithin1Km,
-        isTrue,
-      );
-      expect(
-        spot.infrastructure?.gridSubstationWithin1Km,
-        isFalse,
-      );
+      expect(spot.infrastructure?.evFastChargingWithin1Km, isTrue);
+      expect(spot.infrastructure?.gridSubstationWithin1Km, isFalse);
 
-      expect(
-        spot.context?.landCover,
-        'Agricultural areas',
-      );
+      expect(spot.context?.landCover, 'Agricultural areas');
       expect(spot.context?.freightHub, isFalse);
       expect(spot.context?.freightHubWithin1Km, isFalse);
       expect(spot.context?.urbanisation, 'city');
       expect(spot.context?.urbanNodeWithin5Km, isTrue);
-      expect(
-        spot.context?.nearestUrbanNodeName,
-        'Hoofddorp',
-      );
+      expect(spot.context?.nearestUrbanNodeName, 'Hoofddorp');
 
-      expect(
-        spot.networkContext?.tenTCoreWithin2Km,
-        isTrue,
-      );
+      expect(spot.networkContext?.tenTCoreWithin2Km, isTrue);
       expect(
         spot.networkContext?.tenTCoreDistanceKm,
         closeTo(0.0179283647259635, 0.000000001),
       );
-      expect(
-        spot.networkContext?.tenTCoreRoadName,
-        'E019',
-      );
+      expect(spot.networkContext?.tenTCoreRoadName, 'E019');
 
-      expect(
-        spot.networkContext?.tenTComprehensiveWithin2Km,
-        isFalse,
-      );
+      expect(spot.networkContext?.tenTComprehensiveWithin2Km, isFalse);
       expect(
         spot.networkContext?.tenTComprehensiveDistanceKm,
         closeTo(11.421419043939396, 0.000000001),
       );
-      expect(
-        spot.networkContext?.tenTComprehensiveRoadName,
-        'E999',
-      );
+      expect(spot.networkContext?.tenTComprehensiveRoadName, 'E999');
 
-      expect(
-        spot.networkContext?.tenTTotalDistanceKm,
-        0.0,
-      );
+      expect(spot.networkContext?.tenTTotalDistanceKm, 0.0);
 
-      expect(
-        spot.truckContext?.nearbyIntensity,
-        ParkingIntensity.high,
-      );
-      expect(
-        spot.truckContext?.serviceAreaIntensity,
-        ParkingIntensity.high,
-      );
+      expect(spot.truckContext?.nearbyIntensity, ParkingIntensity.high);
+      expect(spot.truckContext?.serviceAreaIntensity, ParkingIntensity.high);
 
-      expect(
-        spot.source.provider,
-        'Fraunhofer',
-      );
-      expect(
-        spot.source.dataset,
-        'European Truck Parking Locations',
-      );
-      expect(
-        spot.source.datasetVersion,
-        'v04',
-      );
-      expect(
-        spot.source.sourceType,
-        'Mixed',
-      );
+      expect(spot.source.provider, 'Fraunhofer');
+      expect(spot.source.dataset, 'European Truck Parking Locations');
+      expect(spot.source.datasetVersion, 'v04');
+      expect(spot.source.sourceType, 'Mixed');
+      expect(spot.source.reliability, ParkingSourceReliability.researchDataset);
       expect(spot.source.sourceId, isNull);
 
-      expect(
-        spot.verification.verified,
-        isFalse,
-      );
+      expect(spot.verification.verified, isFalse);
 
-      expect(
-        spot.safeAndSecureTruckParkingArea,
-        isTrue,
-      );
+      expect(spot.safeAndSecureTruckParkingArea, isTrue);
 
-      expect(
-        spot.truckParkingConfidence,
-        ParkingTruckConfidence.high,
-      );
+      expect(spot.truckParkingConfidence, ParkingTruckConfidence.high);
     });
 
     test('maps all Fraunhofer facility types', () {
@@ -155,12 +100,9 @@ void main() {
         'Parking': ParkingFacilityType.parking,
         'Fueling': ParkingFacilityType.fueling,
         'Rest Area': ParkingFacilityType.restArea,
-        'Truck Stop / Rest Area':
-            ParkingFacilityType.truckStopAndRestArea,
-        'Fueling / Truck Stop':
-            ParkingFacilityType.fuelingAndTruckStop,
-        'Parking / Rest Area':
-            ParkingFacilityType.parkingAndRestArea,
+        'Truck Stop / Rest Area': ParkingFacilityType.truckStopAndRestArea,
+        'Fueling / Truck Stop': ParkingFacilityType.fuelingAndTruckStop,
+        'Parking / Rest Area': ParkingFacilityType.parkingAndRestArea,
       };
 
       for (final entry in expectedTypes.entries) {
@@ -171,11 +113,7 @@ void main() {
           'country': 'NL',
         });
 
-        expect(
-          spot.facilityType,
-          entry.value,
-          reason: entry.key,
-        );
+        expect(spot.facilityType, entry.value, reason: entry.key);
       }
     });
 
@@ -205,18 +143,21 @@ void main() {
       expect(spot.source.sourceId, isNull);
     });
 
-    test('does not infer TruckPark Share verification from Fraunhofer data', () {
-      final spot = mapper.map({
-        'name': 'Parking',
-        'lat': '52.2604',
-        'lon': '4.687',
-        'country': 'NL',
-        'label_SSTPA': 'True',
-        'label_TPC': 'High',
-      });
+    test(
+      'does not infer TruckPark Share verification from Fraunhofer data',
+      () {
+        final spot = mapper.map({
+          'name': 'Parking',
+          'lat': '52.2604',
+          'lon': '4.687',
+          'country': 'NL',
+          'label_SSTPA': 'True',
+          'label_TPC': 'High',
+        });
 
-      expect(spot.verification.verified, isFalse);
-    });
+        expect(spot.verification.verified, isFalse);
+      },
+    );
 
     test('rejects an unknown facility type', () {
       expect(
@@ -232,11 +173,7 @@ void main() {
 
     test('rejects a missing required country', () {
       expect(
-        () => mapper.map({
-          'name': 'Parking',
-          'lat': '52.2604',
-          'lon': '4.687',
-        }),
+        () => mapper.map({'name': 'Parking', 'lat': '52.2604', 'lon': '4.687'}),
         throwsA(isA<FormatException>()),
       );
     });

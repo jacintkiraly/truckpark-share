@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../enums/parking_facility_type.dart';
 import '../enums/parking_truck_confidence.dart';
 import '../value_objects/parking_context.dart';
+import '../value_objects/parking_capacity_group.dart';
 import '../value_objects/parking_infrastructure.dart';
 import '../value_objects/parking_location.dart';
 import '../value_objects/parking_network_context.dart';
@@ -19,12 +20,14 @@ class ParkingSpot extends Equatable {
     required this.countryCode,
     required this.facilityType,
     this.totalAreaM2,
+    this.capacityGroups = const [],
     this.services = const ParkingServices(),
     this.infrastructure,
     this.context,
     this.networkContext,
     this.truckContext,
     required this.source,
+    this._sources = const [],
     required this.verification,
     this.safeAndSecureTruckParkingArea,
     this.truckParkingConfidence,
@@ -37,6 +40,7 @@ class ParkingSpot extends Equatable {
   final ParkingFacilityType facilityType;
 
   final double? totalAreaM2;
+  final List<ParkingCapacityGroup> capacityGroups;
 
   final ParkingServices services;
   final ParkingInfrastructure? infrastructure;
@@ -45,6 +49,9 @@ class ParkingSpot extends Equatable {
   final ParkingTruckContext? truckContext;
 
   final ParkingSource source;
+  final List<ParkingSource> _sources;
+
+  List<ParkingSource> get sources => _sources.isEmpty ? [source] : _sources;
   final ParkingVerification verification;
 
   final bool? safeAndSecureTruckParkingArea;
@@ -52,20 +59,21 @@ class ParkingSpot extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        location,
-        countryCode,
-        facilityType,
-        totalAreaM2,
-        services,
-        infrastructure,
-        context,
-        networkContext,
-        truckContext,
-        source,
-        verification,
-        safeAndSecureTruckParkingArea,
-        truckParkingConfidence,
-      ];
+    id,
+    name,
+    location,
+    countryCode,
+    facilityType,
+    totalAreaM2,
+    capacityGroups,
+    services,
+    infrastructure,
+    context,
+    networkContext,
+    truckContext,
+    sources,
+    verification,
+    safeAndSecureTruckParkingArea,
+    truckParkingConfidence,
+  ];
 }

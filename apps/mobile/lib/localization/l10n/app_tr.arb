@@ -173,7 +173,6 @@
   "parkingTitle": "Park",
   "showPassword": "Şifreyi göster",
   "hidePassword": "Şifreyi gizle",
-  "close": "Kapat",
   "@parkingFreeSpaces": {
     "placeholders": {
       "free": {
@@ -189,5 +188,13 @@
   "parkingSessionDurationMinutes": "Dakika",
   "parkingSessionDurationInvalid": "Sıfırdan büyük bir süre girin. Dakika değeri 0 ile 59 arasında olmalıdır.",
   "parkingSessionDurationConfirm": "Süreyi uygula",
-  "parkingSessionDurationNoPlannedEnd": "Park etmeyi elle sonlandıracağım"
+  "parkingSessionDurationNoPlannedEnd": "Park etmeyi elle sonlandıracağım",
+  "parkingServiceAvailable": "Mevcut",
+  "parkingServiceUnavailable": "Mevcut de?il",
+  "parkingServiceUnknown": "Veri yok",
+  "parkingVerificationUnverified": "Do?rulanmad?",
+  "parkingVerificationCommunityUpdated": "Topluluk taraf?ndan g?ncellendi",
+  "parkingVerificationDriverConfirmed": "S?r?c? taraf?ndan yerinde do?ruland?",
+  "parkingVerificationOperatorConfirmed": "??letmeci taraf?ndan onayland?",
+  "parkingVerificationLegacyVerified": "Daha ?nce do?ruland?"
 }

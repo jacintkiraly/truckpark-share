@@ -563,4 +563,30 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get parkingSessionDurationNoPlannedEnd =>
       'Päätän pysäköinnin manuaalisesti';
+
+  @override
+  String get parkingServiceAvailable => 'Saatavilla';
+
+  @override
+  String get parkingServiceUnavailable => 'Ei saatavilla';
+
+  @override
+  String get parkingServiceUnknown => 'Ei tietoja';
+
+  @override
+  String get parkingVerificationUnverified => 'Ei vahvistettu';
+
+  @override
+  String get parkingVerificationCommunityUpdated => 'Yhteis?n p?ivitt?m?';
+
+  @override
+  String get parkingVerificationDriverConfirmed =>
+      'Kuljettajan paikan p??ll? tarkistama';
+
+  @override
+  String get parkingVerificationOperatorConfirmed =>
+      'Pys?k?intialueen yll?pit?j?n vahvistama';
+
+  @override
+  String get parkingVerificationLegacyVerified => 'Aiemmin vahvistettu';
 }
