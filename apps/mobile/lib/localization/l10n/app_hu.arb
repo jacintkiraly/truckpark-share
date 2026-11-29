@@ -192,9 +192,9 @@
   "parkingServiceAvailable": "El?rhet?",
   "parkingServiceUnavailable": "Nem el?rhet?",
   "parkingServiceUnknown": "Nincs adat",
-  "parkingVerificationUnverified": "Nem ellen?rz?tt",
-  "parkingVerificationCommunityUpdated": "K?z?ss?g ?ltal friss?tve",
-  "parkingVerificationDriverConfirmed": "Sof?r ?ltal helysz?nen ellen?rizve",
-  "parkingVerificationOperatorConfirmed": "?zemeltet? ?ltal meger?s?tve",
-  "parkingVerificationLegacyVerified": "Kor?bban ellen?rz?tt"
+  "parkingVerificationUnverified": "Nem ellenőrzött",
+  "parkingVerificationCommunityUpdated": "Közösség által frissítve",
+  "parkingVerificationDriverConfirmed": "Sofőr által helyszínen ellenőrizve",
+  "parkingVerificationOperatorConfirmed": "Üzemeltető által megerősítve",
+  "parkingVerificationLegacyVerified": "Korábban ellenőrzött"
 }

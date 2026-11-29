@@ -6,6 +6,8 @@ import '../../../map/models/driver_location.dart';
 import '../../domain/entities/parking_spot.dart';
 import '../../domain/enums/parking_facility_type.dart';
 import '../../domain/enums/parking_service_availability.dart';
+import '../../domain/enums/parking_source_reliability.dart';
+import '../../domain/enums/parking_truck_confidence.dart';
 import '../../domain/enums/parking_verification_status.dart';
 
 class ParkingCard extends StatelessWidget {
@@ -55,6 +57,93 @@ class ParkingCard extends StatelessWidget {
     }
   }
 
+  String _facilityTypeLabel(ParkingFacilityType type) {
+    switch (type) {
+      case ParkingFacilityType.parking:
+        return 'Parking';
+      case ParkingFacilityType.fueling:
+        return 'Fueling';
+      case ParkingFacilityType.restArea:
+        return 'Rest Area';
+      case ParkingFacilityType.truckStopAndRestArea:
+        return 'Truck Stop / Rest Area';
+      case ParkingFacilityType.fuelingAndTruckStop:
+        return 'Fueling / Truck Stop';
+      case ParkingFacilityType.parkingAndRestArea:
+        return 'Parking / Rest Area';
+    }
+  }
+
+  String _sourceReliabilityLabel(ParkingSourceReliability reliability) {
+    switch (reliability) {
+      case ParkingSourceReliability.officialAuthority:
+        return 'Official authority';
+      case ParkingSourceReliability.parkingOperator:
+        return 'Parking operator';
+      case ParkingSourceReliability.commercialDatabase:
+        return 'Commercial database';
+      case ParkingSourceReliability.community:
+        return 'Community source';
+      case ParkingSourceReliability.researchDataset:
+        return 'Research dataset';
+      case ParkingSourceReliability.unknown:
+        return 'Unknown source reliability';
+    }
+  }
+
+  IconData _sourceReliabilityIcon(ParkingSourceReliability reliability) {
+    switch (reliability) {
+      case ParkingSourceReliability.officialAuthority:
+        return Icons.account_balance_outlined;
+      case ParkingSourceReliability.parkingOperator:
+        return Icons.business_outlined;
+      case ParkingSourceReliability.commercialDatabase:
+        return Icons.storage_outlined;
+      case ParkingSourceReliability.community:
+        return Icons.groups_outlined;
+      case ParkingSourceReliability.researchDataset:
+        return Icons.science_outlined;
+      case ParkingSourceReliability.unknown:
+        return Icons.help_outline;
+    }
+  }
+
+  String _truckConfidenceLabel(ParkingTruckConfidence confidence) {
+    switch (confidence) {
+      case ParkingTruckConfidence.low:
+        return 'Low';
+      case ParkingTruckConfidence.medium:
+        return 'Medium';
+      case ParkingTruckConfidence.high:
+        return 'High';
+    }
+  }
+
+  IconData _truckConfidenceIcon(ParkingTruckConfidence confidence) {
+    switch (confidence) {
+      case ParkingTruckConfidence.low:
+        return Icons.warning_amber_outlined;
+      case ParkingTruckConfidence.medium:
+        return Icons.local_shipping_outlined;
+      case ParkingTruckConfidence.high:
+        return Icons.check_circle_outline;
+    }
+  }
+
+  Color _truckConfidenceColor(
+    ParkingTruckConfidence confidence,
+    ColorScheme colorScheme,
+  ) {
+    switch (confidence) {
+      case ParkingTruckConfidence.low:
+        return colorScheme.error;
+      case ParkingTruckConfidence.medium:
+        return colorScheme.tertiary;
+      case ParkingTruckConfidence.high:
+        return colorScheme.primary;
+    }
+  }
+
   Widget _verificationChip(AppLocalizations l10n) {
     final status = parkingSpot.verification.status;
 
@@ -64,28 +153,6 @@ class ParkingCard extends StatelessWidget {
       visualDensity: VisualDensity.compact,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
-  }
-
-  String _facilityTypeLabel(ParkingFacilityType type) {
-    switch (type) {
-      case ParkingFacilityType.parking:
-        return 'Parking';
-
-      case ParkingFacilityType.fueling:
-        return 'Fueling';
-
-      case ParkingFacilityType.restArea:
-        return 'Rest Area';
-
-      case ParkingFacilityType.truckStopAndRestArea:
-        return 'Truck Stop / Rest Area';
-
-      case ParkingFacilityType.fuelingAndTruckStop:
-        return 'Fueling / Truck Stop';
-
-      case ParkingFacilityType.parkingAndRestArea:
-        return 'Parking / Rest Area';
-    }
   }
 
   Widget _serviceChip({required IconData icon, required String label}) {
@@ -98,6 +165,82 @@ class ParkingCard extends StatelessWidget {
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
     );
+  }
+
+  Widget _informationRow({
+    required IconData icon,
+    required String label,
+    required String value,
+    Color? color,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 2),
+                Text(value, style: TextStyle(color: color)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _reliabilitySection(BuildContext context) {
+    final source = parkingSpot.source;
+    final confidence = parkingSpot.truckParkingConfidence;
+
+    final rows = <Widget>[
+      _informationRow(
+        icon: _sourceReliabilityIcon(source.reliability),
+        label: 'Data source',
+        value:
+            '${source.provider} '
+            '(${_sourceReliabilityLabel(source.reliability)})',
+      ),
+    ];
+
+    if (confidence != null) {
+      rows.add(
+        _informationRow(
+          icon: _truckConfidenceIcon(confidence),
+          label: 'Truck parking confidence',
+          value: _truckConfidenceLabel(confidence),
+          color: _truckConfidenceColor(
+            confidence,
+            Theme.of(context).colorScheme,
+          ),
+        ),
+      );
+    }
+
+    if (parkingSpot.safeAndSecureTruckParkingArea != null) {
+      rows.add(
+        _informationRow(
+          icon: parkingSpot.safeAndSecureTruckParkingArea!
+              ? Icons.shield_outlined
+              : Icons.help_outline,
+          label: 'Safe and secure truck parking',
+          value: parkingSpot.safeAndSecureTruckParkingArea!
+              ? 'Confirmed'
+              : 'Not confirmed',
+        ),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);
   }
 
   Future<void> _openNavigation() async {
@@ -137,7 +280,6 @@ class ParkingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
     final services = parkingSpot.services;
 
     final hasServices =
@@ -174,21 +316,17 @@ class ParkingCard extends StatelessWidget {
                 ),
               ],
             ),
-
             Align(
               alignment: Alignment.centerLeft,
               child: _verificationChip(l10n),
             ),
-
             const SizedBox(height: 8),
-
             Text(
               _facilityTypeLabel(parkingSpot.facilityType),
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
-
             if (parkingSpot.countryCode != 'XX') ...[
               const SizedBox(height: 4),
               Text(
@@ -196,12 +334,14 @@ class ParkingCard extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
-
+            const SizedBox(height: 10),
+            const Divider(height: 1),
+            const SizedBox(height: 10),
+            _reliabilitySection(context),
             if (hasServices) ...[
               const SizedBox(height: 10),
               const Divider(height: 1),
               const SizedBox(height: 8),
-
               Wrap(
                 children: [
                   if (services.toilets == ParkingServiceAvailability.available)
@@ -209,45 +349,38 @@ class ParkingCard extends StatelessWidget {
                       icon: Icons.wc,
                       label: l10n.parkingServiceToilets,
                     ),
-
                   if (services.showers == ParkingServiceAvailability.available)
                     _serviceChip(
                       icon: Icons.shower,
                       label: l10n.parkingServiceShowers,
                     ),
-
                   if (services.restaurant ==
                       ParkingServiceAvailability.available)
                     _serviceChip(
                       icon: Icons.restaurant,
                       label: l10n.parkingServiceRestaurant,
                     ),
-
                   if (services.fuel == ParkingServiceAvailability.available)
                     _serviceChip(
                       icon: Icons.local_gas_station,
                       label: l10n.parkingServiceFuel,
                     ),
-
                   if (services.security == ParkingServiceAvailability.available)
                     _serviceChip(
                       icon: Icons.security,
                       label: l10n.parkingServiceSecurity,
                     ),
-
                   if (services.wifi == ParkingServiceAvailability.available)
                     _serviceChip(
                       icon: Icons.wifi,
                       label: l10n.parkingServiceWifi,
                     ),
-
                   if (services.electricity ==
                       ParkingServiceAvailability.available)
                     _serviceChip(
                       icon: Icons.ev_station,
                       label: l10n.parkingServiceElectricity,
                     ),
-
                   if (services.water == ParkingServiceAvailability.available)
                     _serviceChip(
                       icon: Icons.water_drop,
@@ -256,14 +389,11 @@ class ParkingCard extends StatelessWidget {
                 ],
               ),
             ],
-
             if (parkingSessionAction != null) ...[
               const SizedBox(height: 12),
               parkingSessionAction!,
             ],
-
             const SizedBox(height: 12),
-
             Row(
               children: [
                 if (onEdit != null) ...[
@@ -276,7 +406,6 @@ class ParkingCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                 ],
-
                 Expanded(
                   child: FilledButton.icon(
                     onPressed: _openNavigation,

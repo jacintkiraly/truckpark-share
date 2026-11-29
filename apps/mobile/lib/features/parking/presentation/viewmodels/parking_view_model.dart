@@ -33,10 +33,9 @@ class ParkingViewModel extends StateNotifier<ParkingState> {
   ) : super(const ParkingState());
 
   final WatchParkingSpotsUseCase _watchParkingSpotsUseCase;
-  final QueryParkingSpotsInViewportUseCase
-      _queryParkingSpotsInViewportUseCase;
+  final QueryParkingSpotsInViewportUseCase _queryParkingSpotsInViewportUseCase;
   final QueryParkingClustersInViewportUseCase
-      _queryParkingClustersInViewportUseCase;
+  _queryParkingClustersInViewportUseCase;
   final WatchParkingLiveStatusUseCase _watchParkingLiveStatusUseCase;
   final AddParkingSpotUseCase _addParkingSpotUseCase;
   final AuthService _authService;
@@ -90,15 +89,11 @@ class ParkingViewModel extends StateNotifier<ParkingState> {
   Future<List<ParkingSpot>> queryParkingSpotsInViewport(
     ParkingViewport viewport,
   ) async {
-    debugPrint(
-      'PARKING MAP: individual marker query START',
-    );
+    debugPrint('PARKING MAP: individual marker query START');
 
     final viewportStopwatch = Stopwatch()..start();
 
-    final spots = await _queryParkingSpotsInViewportUseCase(
-      viewport,
-    );
+    final spots = await _queryParkingSpotsInViewportUseCase(viewport);
     viewportStopwatch.stop();
     debugPrint(
       'PARKING PERF: viewport query ${viewportStopwatch.elapsedMilliseconds} ms; spots=${spots.length}',
@@ -115,15 +110,11 @@ class ParkingViewModel extends StateNotifier<ParkingState> {
   Future<List<ParkingMapCluster>> queryParkingClustersInViewport(
     ParkingViewport viewport,
   ) async {
-    debugPrint(
-      'PARKING MAP: coarse cluster query START',
-    );
+    debugPrint('PARKING MAP: coarse cluster query START');
 
     final clusterStopwatch = Stopwatch()..start();
 
-    final clusters = await _queryParkingClustersInViewportUseCase(
-      viewport,
-    );
+    final clusters = await _queryParkingClustersInViewportUseCase(viewport);
     clusterStopwatch.stop();
     debugPrint(
       'PARKING PERF: cluster query ${clusterStopwatch.elapsedMilliseconds} ms; cells=${clusters.length}',
@@ -176,9 +167,7 @@ class ParkingViewModel extends StateNotifier<ParkingState> {
           state = state.copyWith(liveStatuses: updatedStatuses);
 
           if (liveStatus == null) {
-            debugPrint(
-              'PARKING LIVE: $parkingId -> no current status',
-            );
+            debugPrint('PARKING LIVE: $parkingId -> no current status');
           } else {
             debugPrint(
               'PARKING LIVE: $parkingId -> '
@@ -190,9 +179,7 @@ class ParkingViewModel extends StateNotifier<ParkingState> {
           }
         },
         onError: (error) {
-          debugPrint(
-            'PARKING LIVE ERROR [$parkingId]: $error',
-          );
+          debugPrint('PARKING LIVE ERROR [$parkingId]: $error');
         },
       );
 
@@ -237,9 +224,7 @@ class ParkingViewModel extends StateNotifier<ParkingState> {
     final user = _authService.currentUser;
 
     if (user == null) {
-      throw StateError(
-        'Authenticated user is required to add a parking spot.',
-      );
+      throw StateError('Authenticated user is required to add a parking spot.');
     }
 
     final parkingSpotWithId = ParkingSpot(
@@ -256,8 +241,7 @@ class ParkingViewModel extends StateNotifier<ParkingState> {
       truckContext: parkingSpot.truckContext,
       source: parkingSpot.source,
       verification: parkingSpot.verification,
-      safeAndSecureTruckParkingArea:
-          parkingSpot.safeAndSecureTruckParkingArea,
+      safeAndSecureTruckParkingArea: parkingSpot.safeAndSecureTruckParkingArea,
       truckParkingConfidence: parkingSpot.truckParkingConfidence,
     );
 

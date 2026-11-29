@@ -23,6 +23,10 @@ class ParkingSpotDto {
     required this.wifi,
     required this.electricity,
     required this.water,
+    this.cashMachine = ParkingServiceAvailability.unknown,
+    this.publicPhone = ParkingServiceAvailability.unknown,
+    this.dumpingStation = ParkingServiceAvailability.unknown,
+    this.playground = ParkingServiceAvailability.unknown,
     this.evFastChargingWithin1Km = false,
     this.gridSubstationWithin1Km = false,
     this.landCover,
@@ -78,6 +82,10 @@ class ParkingSpotDto {
   final ParkingServiceAvailability wifi;
   final ParkingServiceAvailability electricity;
   final ParkingServiceAvailability water;
+  final ParkingServiceAvailability cashMachine;
+  final ParkingServiceAvailability publicPhone;
+  final ParkingServiceAvailability dumpingStation;
+  final ParkingServiceAvailability playground;
 
   final bool evFastChargingWithin1Km;
   final bool gridSubstationWithin1Km;
@@ -215,6 +223,18 @@ class ParkingSpotDto {
         services['electricity'],
       ),
       water: ParkingServiceAvailability.fromFirestore(services['water']),
+      cashMachine: ParkingServiceAvailability.fromFirestore(
+        services['cashMachine'],
+      ),
+      publicPhone: ParkingServiceAvailability.fromFirestore(
+        services['publicPhone'],
+      ),
+      dumpingStation: ParkingServiceAvailability.fromFirestore(
+        services['dumpingStation'],
+      ),
+      playground: ParkingServiceAvailability.fromFirestore(
+        services['playground'],
+      ),
 
       evFastChargingWithin1Km:
           infrastructure['evFastChargingWithin1Km'] as bool? ?? false,
@@ -288,6 +308,10 @@ class ParkingSpotDto {
         'wifi': wifi.firestoreValue,
         'electricity': electricity.firestoreValue,
         'water': water.firestoreValue,
+        'cashMachine': cashMachine.firestoreValue,
+        'publicPhone': publicPhone.firestoreValue,
+        'dumpingStation': dumpingStation.firestoreValue,
+        'playground': playground.firestoreValue,
       },
 
       'infrastructure': {

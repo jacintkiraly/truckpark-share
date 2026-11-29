@@ -46,6 +46,10 @@ class ParkingSpotMapper {
         wifi: dto.wifi,
         electricity: dto.electricity,
         water: dto.water,
+        cashMachine: dto.cashMachine,
+        publicPhone: dto.publicPhone,
+        dumpingStation: dto.dumpingStation,
+        playground: dto.playground,
       ),
       infrastructure: ParkingInfrastructure(
         evFastChargingWithin1Km: dto.evFastChargingWithin1Km,
@@ -107,6 +111,10 @@ class ParkingSpotMapper {
       wifi: parkingSpot.services.wifi,
       electricity: parkingSpot.services.electricity,
       water: parkingSpot.services.water,
+      cashMachine: parkingSpot.services.cashMachine,
+      publicPhone: parkingSpot.services.publicPhone,
+      dumpingStation: parkingSpot.services.dumpingStation,
+      playground: parkingSpot.services.playground,
 
       evFastChargingWithin1Km:
           parkingSpot.infrastructure?.evFastChargingWithin1Km ?? false,

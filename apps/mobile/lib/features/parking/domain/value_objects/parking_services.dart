@@ -12,6 +12,10 @@ class ParkingServices extends Equatable {
     this.wifi = ParkingServiceAvailability.unknown,
     this.electricity = ParkingServiceAvailability.unknown,
     this.water = ParkingServiceAvailability.unknown,
+    this.cashMachine = ParkingServiceAvailability.unknown,
+    this.publicPhone = ParkingServiceAvailability.unknown,
+    this.dumpingStation = ParkingServiceAvailability.unknown,
+    this.playground = ParkingServiceAvailability.unknown,
   });
 
   final ParkingServiceAvailability toilets;
@@ -22,6 +26,10 @@ class ParkingServices extends Equatable {
   final ParkingServiceAvailability wifi;
   final ParkingServiceAvailability electricity;
   final ParkingServiceAvailability water;
+  final ParkingServiceAvailability cashMachine;
+  final ParkingServiceAvailability publicPhone;
+  final ParkingServiceAvailability dumpingStation;
+  final ParkingServiceAvailability playground;
 
   @override
   List<Object> get props => [
@@ -33,5 +41,9 @@ class ParkingServices extends Equatable {
     wifi,
     electricity,
     water,
+    cashMachine,
+    publicPhone,
+    dumpingStation,
+    playground,
   ];
 }

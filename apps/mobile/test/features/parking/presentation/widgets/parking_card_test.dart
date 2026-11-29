@@ -11,12 +11,12 @@ import 'package:truckpark_share/features/parking/presentation/widgets/parking_ca
 
 void main() {
   const expectedLabels = <ParkingVerificationStatus, String>{
-    ParkingVerificationStatus.unverified: 'Nem ellen?rz?tt',
-    ParkingVerificationStatus.communityUpdated: 'K?z?ss?g ?ltal friss?tve',
+    ParkingVerificationStatus.unverified: 'Nem ellenőrzött',
+    ParkingVerificationStatus.communityUpdated: 'Közösség által frissítve',
     ParkingVerificationStatus.driverConfirmed:
-        'Sof?r ?ltal helysz?nen ellen?rizve',
-    ParkingVerificationStatus.operatorConfirmed: '?zemeltet? ?ltal meger?s?tve',
-    ParkingVerificationStatus.legacyVerified: 'Kor?bban ellen?rz?tt',
+        'Sofőr által helyszínen ellenőrizve',
+    ParkingVerificationStatus.operatorConfirmed: 'Üzemeltető által megerősítve',
+    ParkingVerificationStatus.legacyVerified: 'Korábban ellenőrzött',
   };
 
   for (final entry in expectedLabels.entries) {
