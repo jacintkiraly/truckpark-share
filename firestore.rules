@@ -1,0 +1,189 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Parking spots: public read; authenticated community edits are allowed
+    // except for protected location identity fields and document deletion.
+    match /parking_spots/{parkingId} {
+      allow read: if true;
+      allow delete: if false;
+
+      // Client-created parking records: authenticated users only.
+      // Location/provenance fields must be supplied at creation, then protected
+      // from subsequent client changes.
+      allow create: if signedIn()
+        && request.resource.data.latitude is number
+        && request.resource.data.longitude is number
+        && request.resource.data.latitude >= -90
+        && request.resource.data.latitude <= 90
+        && request.resource.data.longitude >= -180
+        && request.resource.data.longitude <= 180;
+
+      // Allow community updates to non-location fields only.
+      // The immutable set protects location, identity, and import provenance.
+      allow update: if signedIn()
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'latitude',
+          'longitude',
+          'geohash',
+          'location',
+          'address',
+          'countryCode',
+          'name',
+          'source',
+          'sourceId',
+          'importId',
+          'importedAt',
+          'createdBy',
+          'createdAt'
+        ]);
+
+      // Community live reports
+      match /live_reports/{reportId} {
+        function validReport() {
+          return request.resource.data.keys().hasOnly([
+              'status', 'freeSpaces', 'reportedBy', 'reportedAt'
+            ])
+            && request.resource.data.keys().hasAll([
+              'status', 'freeSpaces', 'reportedBy', 'reportedAt'
+            ])
+            && request.resource.data.reportedBy == request.auth.uid
+            && request.resource.data.status in [
+              'available', 'nearlyFull', 'full', 'closed'
+            ]
+            && (request.resource.data.freeSpaces == null
+              || (request.resource.data.freeSpaces is int
+                && request.resource.data.freeSpaces >= 0))
+            && request.resource.data.reportedAt is timestamp
+            && request.resource.data.reportedAt <= request.time;
+        }
+
+        allow read: if true;
+        allow create: if signedIn() && validReport();
+        allow update, delete: if false;
+      }
+
+      // Location-change suggestions: submitted separately from the spot itself.
+      match /location_suggestions/{suggestionId} {
+        function validSuggestion() {
+          return request.resource.data.keys().hasOnly([
+            'submittedBy', 'originalLatitude', 'originalLongitude',
+            'suggestedLatitude', 'suggestedLongitude', 'suggestedAddress',
+            'reason', 'status', 'submittedAt'
+          ])
+          && request.resource.data.keys().hasAll([
+            'submittedBy', 'suggestedLatitude', 'suggestedLongitude',
+            'reason', 'status', 'submittedAt'
+          ])
+          && request.resource.data.submittedBy == request.auth.uid
+          && request.resource.data.suggestedLatitude is number
+          && request.resource.data.suggestedLatitude >= -90
+          && request.resource.data.suggestedLatitude <= 90
+          && request.resource.data.suggestedLongitude is number
+          && request.resource.data.suggestedLongitude >= -180
+          && request.resource.data.suggestedLongitude <= 180
+          && request.resource.data.reason is string
+          && request.resource.data.reason.size() <= 1000
+          && request.resource.data.status == 'pending'
+          && request.resource.data.submittedAt is timestamp
+          && request.resource.data.submittedAt <= request.time;
+        }
+
+        allow read: if signedIn();
+        allow create: if signedIn() && validSuggestion();
+        allow update, delete: if false;
+      }
+    }
+
+    // Parking sessions: authenticated driver owns their session.
+    match /parking_sessions/{sessionId} {
+      function validSessionFields() {
+        return request.resource.data.keys().hasOnly([
+          'parkingId', 'driverId', 'status', 'startedAt', 'updatedAt',
+          'plannedEndAt', 'leavingSoonAt', 'closedAt'
+        ]) && request.resource.data.keys().hasAll([
+          'parkingId', 'driverId', 'status', 'startedAt', 'updatedAt'
+        ]);
+      }
+
+      function validSessionBase() {
+        return validSessionFields()
+          && request.resource.data.parkingId is string
+          && request.resource.data.parkingId.size() > 0
+          && request.resource.data.driverId == request.auth.uid
+          && request.resource.data.status is string
+          && request.resource.data.status in [
+            'active', 'updated', 'leavingSoon', 'closed'
+          ]
+          && request.resource.data.startedAt is timestamp
+          && request.resource.data.updatedAt is timestamp
+          && request.resource.data.updatedAt <= request.time
+          && (!('plannedEndAt' in request.resource.data)
+            || request.resource.data.plannedEndAt == null
+            || request.resource.data.plannedEndAt is timestamp)
+          && (!('leavingSoonAt' in request.resource.data)
+            || request.resource.data.leavingSoonAt == null
+            || request.resource.data.leavingSoonAt is timestamp)
+          && (!('closedAt' in request.resource.data)
+            || request.resource.data.closedAt == null
+            || request.resource.data.closedAt is timestamp);
+      }
+
+     function validCreate() {
+  return validSessionBase()
+    && request.resource.data.status == 'active'
+    && request.resource.data.startedAt <= request.time
+    && (!('leavingSoonAt' in request.resource.data)
+      || request.resource.data.leavingSoonAt == null)
+    && (!('closedAt' in request.resource.data)
+      || request.resource.data.closedAt == null);
+}
+
+      function validTransition() {
+        return request.resource.data.parkingId == resource.data.parkingId
+          && request.resource.data.driverId == resource.data.driverId
+          && request.resource.data.startedAt == resource.data.startedAt
+          && validSessionBase()
+          && (
+            (resource.data.status == 'active'
+              && request.resource.data.status in ['updated', 'leavingSoon', 'closed'])
+            || (resource.data.status == 'updated'
+              && request.resource.data.status in ['updated', 'leavingSoon', 'closed'])
+            || (resource.data.status == 'leavingSoon'
+              && request.resource.data.status == 'closed')
+          )
+          && (request.resource.data.status != 'leavingSoon'
+            || ('leavingSoonAt' in request.resource.data
+              && request.resource.data.leavingSoonAt is timestamp
+              && request.resource.data.leavingSoonAt <= request.time))
+          && (request.resource.data.status != 'closed'
+            || ('closedAt' in request.resource.data
+              && request.resource.data.closedAt is timestamp
+              && request.resource.data.closedAt <= request.time));
+      }
+
+      allow read: if signedIn() && resource.data.driverId == request.auth.uid;
+      allow create: if signedIn() && validCreate();
+      allow update: if signedIn()
+        && resource.data.driverId == request.auth.uid
+        && validTransition();
+      allow delete: if false;
+    }
+
+    // Public, minimal projection of Leaving Soon sessions.
+    // Cloud Functions Admin SDK maintains these documents.
+    match /parking_sessions_public/{sessionId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Default deny for all other documents and collections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
