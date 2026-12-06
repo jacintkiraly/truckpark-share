@@ -158,9 +158,9 @@ const supportedLanguages = [
     countryCode: 'TR',
   ),
   AppLanguage(
-  languageCode: 'ar',
-  nativeName: 'العربية',
-  englishName: 'Arabic',
-  countryCode: 'SA',
-),
+    languageCode: 'ar',
+    nativeName: 'العربية',
+    englishName: 'Arabic',
+    countryCode: 'SA',
+  ),
 ];

@@ -9,23 +9,26 @@ import '../features/auth/screens/auth_gate.dart';
 class TruckParkShareApp extends StatefulWidget {
   const TruckParkShareApp({super.key});
 
-  static final LanguageController languageController =
-      LanguageController();
+  static final LanguageController languageController = LanguageController();
 
   @override
-  State<TruckParkShareApp> createState() =>
-      _TruckParkShareAppState();
+  State<TruckParkShareApp> createState() => _TruckParkShareAppState();
 }
 
 class _TruckParkShareAppState extends State<TruckParkShareApp> {
+  @override
+  void initState() {
+    super.initState();
+    TruckParkShareApp.languageController.startUserSync();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: TruckParkShareApp.languageController,
       builder: (context, child) {
         return MaterialApp(
-          onGenerateTitle: (context) =>
-              AppLocalizations.of(context)!.appTitle,
+          onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
 
           debugShowCheckedModeBanner: false,
 

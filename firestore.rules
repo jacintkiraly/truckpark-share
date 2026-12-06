@@ -181,6 +181,27 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false;
     }
+    // Per-user app preferences. A user can only read/write their own document.
+    match /user_preferences/{userId} {
+      function validPreference() {
+        return request.resource.data.keys().hasOnly(['languageCode', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['languageCode', 'updatedAt'])
+          && request.resource.data.languageCode is string
+          && request.resource.data.languageCode in [
+            'ar', 'bg', 'cs', 'da', 'de', 'el', 'en', 'es', 'et',
+            'fi', 'fr', 'ga', 'hr', 'hu', 'it', 'lt', 'lv', 'mt',
+            'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'tr'
+          ]
+          && request.resource.data.updatedAt is timestamp
+          && request.resource.data.updatedAt <= request.time;
+      }
+
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && validPreference();
+      allow delete: if false;
+    }
     // Default deny for all other documents and collections.
     match /{document=**} {
       allow read, write: if false;

@@ -50,17 +50,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final user = _authService.currentUser;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.profileTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.profileTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            _ProfileHeader(
-              user: user,
-              fallbackName: l10n.profileNoName,
-            ),
+            _ProfileHeader(user: user, fallbackName: l10n.profileNoName),
 
             const SizedBox(height: 32),
 
@@ -77,12 +72,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ListTile(
                     leading: const Icon(Icons.person_outline),
                     title: Text(l10n.profileName),
-                    subtitle: Text(
-                      _displayName(
-                        user,
-                        l10n.profileNoName,
-                      ),
-                    ),
+                    subtitle: Text(_displayName(user, l10n.profileNoName)),
                   ),
 
                   const Divider(height: 1),
@@ -96,9 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const Divider(height: 1),
 
                   ListTile(
-                    leading: const Icon(
-                      Icons.verified_user_outlined,
-                    ),
+                    leading: const Icon(Icons.verified_user_outlined),
                     title: Text(l10n.profileEmailStatus),
                     subtitle: Text(
                       user?.emailVerified == true
@@ -110,22 +98,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const Divider(height: 1),
 
                   AnimatedBuilder(
-                    animation:
-                        TruckParkShareApp.languageController,
+                    animation: TruckParkShareApp.languageController,
                     builder: (context, child) {
                       final languageCode =
-                          TruckParkShareApp
-                              .languageController
-                              .languageCode;
+                          TruckParkShareApp.languageController.languageCode;
 
                       return ListTile(
-                        leading: const Icon(
-                          Icons.language_outlined,
-                        ),
+                        leading: const Icon(Icons.language_outlined),
                         title: Text(l10n.profileLanguage),
-                        subtitle: Text(
-                          _languageName(languageCode),
-                        ),
+                        subtitle: Text(_languageName(languageCode)),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: _openLanguagePicker,
                       );
                     },
                   ),
@@ -136,11 +119,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 32),
 
             PrimaryButton(
-              text: _isSigningOut
-                  ? l10n.signingOut
-                  : l10n.signOut,
-              onPressed:
-                  _isSigningOut ? null : _signOut,
+              text: _isSigningOut ? l10n.signingOut : l10n.signOut,
+              onPressed: _isSigningOut ? null : _signOut,
             ),
 
             const SizedBox(height: 24),
@@ -150,10 +130,48 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  String _displayName(
-    User? user,
-    String fallback,
-  ) {
+  Future<void> _openLanguagePicker() async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text(AppLocalizations.of(dialogContext)!.profileLanguage),
+          content: SizedBox(
+            width: double.maxFinite,
+            height: 420,
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: supportedLanguages.length,
+              itemBuilder: (context, index) {
+                final language = supportedLanguages[index];
+                final isSelected =
+                    language.languageCode ==
+                    TruckParkShareApp.languageController.languageCode;
+
+                return RadioListTile<String>(
+                  value: language.languageCode,
+                  groupValue: TruckParkShareApp.languageController.languageCode,
+                  title: Text(language.nativeName),
+                  selected: isSelected,
+                  onChanged: (value) async {
+                    if (value == null) return;
+                    await TruckParkShareApp.languageController.setLanguage(
+                      value,
+                    );
+                    if (dialogContext.mounted) {
+                      Navigator.of(dialogContext).pop();
+                    }
+                  },
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  String _displayName(User? user, String fallback) {
     final name = user?.displayName?.trim();
 
     if (name == null || name.isEmpty) {
@@ -175,10 +193,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 class _ProfileHeader extends StatelessWidget {
-  const _ProfileHeader({
-    required this.user,
-    required this.fallbackName,
-  });
+  const _ProfileHeader({required this.user, required this.fallbackName});
 
   final User? user;
   final String fallbackName;
@@ -187,10 +202,9 @@ class _ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final displayName = user?.displayName?.trim();
 
-    final name =
-        displayName == null || displayName.isEmpty
-            ? fallbackName
-            : displayName;
+    final name = displayName == null || displayName.isEmpty
+        ? fallbackName
+        : displayName;
 
     return Column(
       children: [
@@ -198,10 +212,7 @@ class _ProfileHeader extends StatelessWidget {
           radius: 44,
           child: Text(
             _initial(name),
-            style: const TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
           ),
         ),
 
