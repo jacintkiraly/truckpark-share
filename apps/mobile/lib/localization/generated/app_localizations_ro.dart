@@ -576,7 +576,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get parkingServiceUnavailable => 'Indisponibil';
 
   @override
-  String get parkingServiceUnknown => 'F?r? date';
+  String get parkingServiceUnknown => 'Fără date';
 
   @override
   String get parkingVerificationUnverified => 'Neverificat';
@@ -586,11 +586,76 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'Verificat la fa?a locului de un ?ofer';
+      'Verificat la fața locului de un șofer';
 
   @override
   String get parkingVerificationOperatorConfirmed => 'Confirmat de operator';
 
   @override
   String get parkingVerificationLegacyVerified => 'Verificat anterior';
+
+  @override
+  String get parkingFacilityParking => 'Parcare';
+
+  @override
+  String get parkingFacilityFueling => 'Alimentare cu combustibil';
+
+  @override
+  String get parkingFacilityRestArea => 'Zonă de odihnă';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Parcare pentru camioane / zonă de odihnă';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Alimentare / parcare pentru camioane';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parcare / zonă de odihnă';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Autoritate oficială';
+
+  @override
+  String get parkingSourceParkingOperator => 'Operatorul parcării';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Bază de date comercială';
+
+  @override
+  String get parkingSourceCommunity => 'Sursă comunitară';
+
+  @override
+  String get parkingSourceResearchDataset => 'Set de date de cercetare';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Fiabilitatea sursei este necunoscută';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Scăzută';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Medie';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Ridicată';
+
+  @override
+  String get parkingDataSourceLabel => 'Sursa datelor';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Fiabilitatea clasificării ca parcare pentru camioane';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Parcare sigură și păzită pentru camioane';
+
+  @override
+  String get parkingConfirmed => 'Confirmat';
+
+  @override
+  String get parkingNotConfirmed => 'Neconfirmat';
 }

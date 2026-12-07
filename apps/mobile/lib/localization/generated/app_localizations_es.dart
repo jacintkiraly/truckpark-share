@@ -598,4 +598,71 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Verificado anteriormente';
+
+  @override
+  String get parkingFacilityParking => 'Aparcamiento';
+
+  @override
+  String get parkingFacilityFueling => 'Repostaje';
+
+  @override
+  String get parkingFacilityRestArea => 'Área de descanso';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Aparcamiento para camiones / área de descanso';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Repostaje / aparcamiento para camiones';
+
+  @override
+  String get parkingFacilityParkingAndRestArea =>
+      'Aparcamiento / área de descanso';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Autoridad oficial';
+
+  @override
+  String get parkingSourceParkingOperator => 'Operador del aparcamiento';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Base de datos comercial';
+
+  @override
+  String get parkingSourceCommunity => 'Fuente comunitaria';
+
+  @override
+  String get parkingSourceResearchDataset =>
+      'Conjunto de datos de investigación';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Fiabilidad de la fuente desconocida';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Baja';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Media';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Alta';
+
+  @override
+  String get parkingDataSourceLabel => 'Fuente de datos';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Fiabilidad de la clasificación como aparcamiento para camiones';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Aparcamiento seguro y vigilado para camiones';
+
+  @override
+  String get parkingConfirmed => 'Confirmado';
+
+  @override
+  String get parkingNotConfirmed => 'No confirmado';
 }

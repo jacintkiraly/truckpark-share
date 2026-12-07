@@ -1,4 +1,4 @@
-{
+﻿{
   "@@locale": "it",
   "appTitle": "TruckPark Share",
   "chooseLanguage": "Scegli la tua lingua",
@@ -193,8 +193,28 @@
   "parkingServiceUnavailable": "Non disponibile",
   "parkingServiceUnknown": "Nessun dato",
   "parkingVerificationUnverified": "Non verificato",
-  "parkingVerificationCommunityUpdated": "Aggiornato dalla comunit?",
+  "parkingVerificationCommunityUpdated": "Aggiornato dalla comunità",
   "parkingVerificationDriverConfirmed": "Verificato sul posto da un conducente",
   "parkingVerificationOperatorConfirmed": "Confermato dal gestore",
-  "parkingVerificationLegacyVerified": "Verificato in precedenza"
+  "parkingVerificationLegacyVerified": "Verificato in precedenza",
+  "parkingFacilityParking": "Parcheggio",
+  "parkingFacilityFueling": "Rifornimento",
+  "parkingFacilityRestArea": "Area di sosta",
+  "parkingFacilityTruckStopAndRestArea": "Parcheggio camion / area di sosta",
+  "parkingFacilityFuelingAndTruckStop": "Rifornimento / area di sosta per camion",
+  "parkingFacilityParkingAndRestArea": "Parcheggio / area di sosta",
+  "parkingSourceOfficialAuthority": "Autorità ufficiale",
+  "parkingSourceParkingOperator": "Gestore del parcheggio",
+  "parkingSourceCommercialDatabase": "Database commerciale",
+  "parkingSourceCommunity": "Fonte della comunità",
+  "parkingSourceResearchDataset": "Dataset di ricerca",
+  "parkingSourceUnknownReliability": "Affidabilità della fonte sconosciuta",
+  "parkingTruckConfidenceLow": "Bassa",
+  "parkingTruckConfidenceMedium": "Media",
+  "parkingTruckConfidenceHigh": "Alta",
+  "parkingDataSourceLabel": "Fonte dei dati",
+  "parkingTruckParkingConfidenceLabel": "Affidabilità della classificazione come parcheggio per camion",
+  "parkingSafeAndSecureLabel": "Parcheggio per camion sicuro e sorvegliato",
+  "parkingConfirmed": "Confermato",
+  "parkingNotConfirmed": "Non confermato"
 }

@@ -588,5 +588,69 @@ class AppLocalizationsSl extends AppLocalizations {
   String get parkingVerificationOperatorConfirmed => 'Potrdil upravljavec';
 
   @override
-  String get parkingVerificationLegacyVerified => 'Preverjeno ?e prej';
+  String get parkingVerificationLegacyVerified => 'Predhodno preverjeno';
+
+  @override
+  String get parkingFacilityParking => 'Parkirišče';
+
+  @override
+  String get parkingFacilityFueling => 'Točenje goriva';
+
+  @override
+  String get parkingFacilityRestArea => 'Počivališče';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Parkirišče za tovornjake / počivališče';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Točenje goriva / parkirišče za tovornjake';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkirišče / počivališče';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Uradni organ';
+
+  @override
+  String get parkingSourceParkingOperator => 'Upravljavec parkirišča';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Komercialna zbirka podatkov';
+
+  @override
+  String get parkingSourceCommunity => 'Vir skupnosti';
+
+  @override
+  String get parkingSourceResearchDataset => 'Raziskovalni podatkovni niz';
+
+  @override
+  String get parkingSourceUnknownReliability => 'Zanesljivost vira ni znana';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Nizka';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Srednja';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Visoka';
+
+  @override
+  String get parkingDataSourceLabel => 'Vir podatkov';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Zanesljivost razvrstitve kot parkirišča za tovornjake';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Varno in varovano parkirišče za tovornjake';
+
+  @override
+  String get parkingConfirmed => 'Potrjeno';
+
+  @override
+  String get parkingNotConfirmed => 'Ni potrjeno';
 }

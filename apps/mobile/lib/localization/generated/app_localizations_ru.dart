@@ -565,27 +565,92 @@ class AppLocalizationsRu extends AppLocalizations {
   String get parkingSessionDurationNoPlannedEnd => 'Я завершу парковку вручную';
 
   @override
-  String get parkingServiceAvailable => '????????';
+  String get parkingServiceAvailable => 'Доступно';
 
   @override
-  String get parkingServiceUnavailable => '??????????';
+  String get parkingServiceUnavailable => 'Недоступно';
 
   @override
-  String get parkingServiceUnknown => '??? ??????';
+  String get parkingServiceUnknown => 'Нет данных';
 
   @override
-  String get parkingVerificationUnverified => '?? ?????????';
+  String get parkingVerificationUnverified => 'Не проверено';
 
   @override
-  String get parkingVerificationCommunityUpdated => '????????? ???????????';
+  String get parkingVerificationCommunityUpdated => 'Обновлено сообществом';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      '????????? ????????? ?? ?????';
+      'Подтверждено водителем на месте';
 
   @override
-  String get parkingVerificationOperatorConfirmed => '???????????? ??????????';
+  String get parkingVerificationOperatorConfirmed => 'Подтверждено оператором';
 
   @override
-  String get parkingVerificationLegacyVerified => '????????? ?????';
+  String get parkingVerificationLegacyVerified => 'Проверено ранее';
+
+  @override
+  String get parkingFacilityParking => 'Парковка';
+
+  @override
+  String get parkingFacilityFueling => 'Заправка топливом';
+
+  @override
+  String get parkingFacilityRestArea => 'Зона отдыха';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Стоянка для грузовиков / зона отдыха';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Заправка / стоянка для грузовиков';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Парковка / зона отдыха';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Официальный орган';
+
+  @override
+  String get parkingSourceParkingOperator => 'Оператор парковки';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Коммерческая база данных';
+
+  @override
+  String get parkingSourceCommunity => 'Источник сообщества';
+
+  @override
+  String get parkingSourceResearchDataset => 'Исследовательский набор данных';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Надёжность источника неизвестна';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Низкая';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Средняя';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Высокая';
+
+  @override
+  String get parkingDataSourceLabel => 'Источник данных';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Надёжность классификации как стоянки для грузовиков';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Безопасная охраняемая стоянка для грузовиков';
+
+  @override
+  String get parkingConfirmed => 'Подтверждено';
+
+  @override
+  String get parkingNotConfirmed => 'Не подтверждено';
 }

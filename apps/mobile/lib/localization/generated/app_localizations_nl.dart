@@ -589,4 +589,69 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Eerder geverifieerd';
+
+  @override
+  String get parkingFacilityParking => 'Parkeerplaats';
+
+  @override
+  String get parkingFacilityFueling => 'Tanken';
+
+  @override
+  String get parkingFacilityRestArea => 'Rustplaats';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Vrachtwagenparkeerplaats / rustplaats';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Tankstation / vrachtwagenparkeerplaats';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkeerplaats / rustplaats';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Officiële instantie';
+
+  @override
+  String get parkingSourceParkingOperator => 'Parkeerbeheerder';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Commerciële database';
+
+  @override
+  String get parkingSourceCommunity => 'Gemeenschapsbron';
+
+  @override
+  String get parkingSourceResearchDataset => 'Onderzoeksdataset';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Betrouwbaarheid van de bron onbekend';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Laag';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Gemiddeld';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Hoog';
+
+  @override
+  String get parkingDataSourceLabel => 'Gegevensbron';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Betrouwbaarheid van de classificatie als vrachtwagenparkeerplaats';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Veilige en bewaakte vrachtwagenparkeerplaats';
+
+  @override
+  String get parkingConfirmed => 'Bevestigd';
+
+  @override
+  String get parkingNotConfirmed => 'Niet bevestigd';
 }

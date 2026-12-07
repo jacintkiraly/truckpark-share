@@ -563,10 +563,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Időtartam nélkül, kézzel zárom le';
 
   @override
-  String get parkingServiceAvailable => 'El?rhet?';
+  String get parkingServiceAvailable => 'Elérhető';
 
   @override
-  String get parkingServiceUnavailable => 'Nem el?rhet?';
+  String get parkingServiceUnavailable => 'Nem elérhető';
 
   @override
   String get parkingServiceUnknown => 'Nincs adat';
@@ -587,4 +587,68 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Korábban ellenőrzött';
+
+  @override
+  String get parkingFacilityParking => 'Parkoló';
+
+  @override
+  String get parkingFacilityFueling => 'Tankolás';
+
+  @override
+  String get parkingFacilityRestArea => 'Pihenőhely';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Kamionparkoló / pihenőhely';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Tankolóállomás / kamionparkoló';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkoló / pihenőhely';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Hivatalos hatóság';
+
+  @override
+  String get parkingSourceParkingOperator => 'Parkolóüzemeltető';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Kereskedelmi adatbázis';
+
+  @override
+  String get parkingSourceCommunity => 'Közösségi adatforrás';
+
+  @override
+  String get parkingSourceResearchDataset => 'Kutatási adatbázis';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Az adatforrás megbízhatósága nem ismert';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Alacsony';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Közepes';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Magas';
+
+  @override
+  String get parkingDataSourceLabel => 'Adatforrás';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Kamionparkolóként való besorolás megbízhatósága';
+
+  @override
+  String get parkingSafeAndSecureLabel => 'Biztonságos és őrzött kamionparkoló';
+
+  @override
+  String get parkingConfirmed => 'Megerősítve';
+
+  @override
+  String get parkingNotConfirmed => 'Nincs megerősítve';
 }

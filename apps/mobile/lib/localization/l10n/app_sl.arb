@@ -1,4 +1,4 @@
-{
+﻿{
   "@@locale": "sl",
   "appTitle": "TruckPark Share",
   "chooseLanguage": "Izberite jezik",
@@ -196,5 +196,25 @@
   "parkingVerificationCommunityUpdated": "Posodobila skupnost",
   "parkingVerificationDriverConfirmed": "Na lokaciji preveril voznik",
   "parkingVerificationOperatorConfirmed": "Potrdil upravljavec",
-  "parkingVerificationLegacyVerified": "Preverjeno ?e prej"
+  "parkingVerificationLegacyVerified": "Predhodno preverjeno",
+  "parkingFacilityParking": "Parkirišče",
+  "parkingFacilityFueling": "Točenje goriva",
+  "parkingFacilityRestArea": "Počivališče",
+  "parkingFacilityTruckStopAndRestArea": "Parkirišče za tovornjake / počivališče",
+  "parkingFacilityFuelingAndTruckStop": "Točenje goriva / parkirišče za tovornjake",
+  "parkingFacilityParkingAndRestArea": "Parkirišče / počivališče",
+  "parkingSourceOfficialAuthority": "Uradni organ",
+  "parkingSourceParkingOperator": "Upravljavec parkirišča",
+  "parkingSourceCommercialDatabase": "Komercialna zbirka podatkov",
+  "parkingSourceCommunity": "Vir skupnosti",
+  "parkingSourceResearchDataset": "Raziskovalni podatkovni niz",
+  "parkingSourceUnknownReliability": "Zanesljivost vira ni znana",
+  "parkingTruckConfidenceLow": "Nizka",
+  "parkingTruckConfidenceMedium": "Srednja",
+  "parkingTruckConfidenceHigh": "Visoka",
+  "parkingDataSourceLabel": "Vir podatkov",
+  "parkingTruckParkingConfidenceLabel": "Zanesljivost razvrstitve kot parkirišča za tovornjake",
+  "parkingSafeAndSecureLabel": "Varno in varovano parkirišče za tovornjake",
+  "parkingConfirmed": "Potrjeno",
+  "parkingNotConfirmed": "Ni potrjeno"
 }

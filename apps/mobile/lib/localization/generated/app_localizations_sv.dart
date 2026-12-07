@@ -562,10 +562,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Jag avslutar parkeringen manuellt';
 
   @override
-  String get parkingServiceAvailable => 'Tillg?nglig';
+  String get parkingServiceAvailable => 'Tillgänglig';
 
   @override
-  String get parkingServiceUnavailable => 'Inte tillg?nglig';
+  String get parkingServiceUnavailable => 'Inte tillgänglig';
 
   @override
   String get parkingServiceUnknown => 'Inga uppgifter';
@@ -578,11 +578,75 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'Kontrollerad p? plats av en f?rare';
+      'Kontrollerad på plats av en förare';
 
   @override
-  String get parkingVerificationOperatorConfirmed => 'Bekr?ftad av operat?ren';
+  String get parkingVerificationOperatorConfirmed => 'Bekräftad av operatören';
 
   @override
   String get parkingVerificationLegacyVerified => 'Tidigare verifierad';
+
+  @override
+  String get parkingFacilityParking => 'Parkering';
+
+  @override
+  String get parkingFacilityFueling => 'Tankning';
+
+  @override
+  String get parkingFacilityRestArea => 'Rastplats';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Lastbilsparkering / rastplats';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Tankning / lastbilsparkering';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkering / rastplats';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Offentlig myndighet';
+
+  @override
+  String get parkingSourceParkingOperator => 'Parkeringsoperatör';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Kommersiell databas';
+
+  @override
+  String get parkingSourceCommunity => 'Källa från gemenskapen';
+
+  @override
+  String get parkingSourceResearchDataset => 'Forskningsdataset';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Källans tillförlitlighet är okänd';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Låg';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Medel';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Hög';
+
+  @override
+  String get parkingDataSourceLabel => 'Datakälla';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Tillförlitlighet i klassificeringen som lastbilsparkering';
+
+  @override
+  String get parkingSafeAndSecureLabel => 'Säker och bevakad lastbilsparkering';
+
+  @override
+  String get parkingConfirmed => 'Bekräftad';
+
+  @override
+  String get parkingNotConfirmed => 'Inte bekräftad';
 }

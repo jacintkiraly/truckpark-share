@@ -189,12 +189,36 @@
   "parkingSessionDurationInvalid": "Adj meg nullánál nagyobb időtartamot. A perc értéke 0 és 59 közé essen.",
   "parkingSessionDurationConfirm": "Időtartam beállítása",
   "parkingSessionDurationNoPlannedEnd": "Időtartam nélkül, kézzel zárom le",
-  "parkingServiceAvailable": "El?rhet?",
-  "parkingServiceUnavailable": "Nem el?rhet?",
+  "parkingServiceAvailable": "Elérhető",
+  "parkingServiceUnavailable": "Nem elérhető",
   "parkingServiceUnknown": "Nincs adat",
   "parkingVerificationUnverified": "Nem ellenőrzött",
   "parkingVerificationCommunityUpdated": "Közösség által frissítve",
   "parkingVerificationDriverConfirmed": "Sofőr által helyszínen ellenőrizve",
   "parkingVerificationOperatorConfirmed": "Üzemeltető által megerősítve",
-  "parkingVerificationLegacyVerified": "Korábban ellenőrzött"
+  "parkingVerificationLegacyVerified": "Korábban ellenőrzött",
+
+  "parkingFacilityParking": "Parkoló",
+  "parkingFacilityFueling": "Tankolás",
+  "parkingFacilityRestArea": "Pihenőhely",
+  "parkingFacilityTruckStopAndRestArea": "Kamionparkoló / pihenőhely",
+  "parkingFacilityFuelingAndTruckStop": "Tankolóállomás / kamionparkoló",
+  "parkingFacilityParkingAndRestArea": "Parkoló / pihenőhely",
+
+  "parkingSourceOfficialAuthority": "Hivatalos hatóság",
+  "parkingSourceParkingOperator": "Parkolóüzemeltető",
+  "parkingSourceCommercialDatabase": "Kereskedelmi adatbázis",
+  "parkingSourceCommunity": "Közösségi adatforrás",
+  "parkingSourceResearchDataset": "Kutatási adatbázis",
+  "parkingSourceUnknownReliability": "Az adatforrás megbízhatósága nem ismert",
+
+  "parkingTruckConfidenceLow": "Alacsony",
+  "parkingTruckConfidenceMedium": "Közepes",
+  "parkingTruckConfidenceHigh": "Magas",
+
+  "parkingDataSourceLabel": "Adatforrás",
+  "parkingTruckParkingConfidenceLabel": "Kamionparkolóként való besorolás megbízhatósága",
+  "parkingSafeAndSecureLabel": "Biztonságos és őrzött kamionparkoló",
+  "parkingConfirmed": "Megerősítve",
+  "parkingNotConfirmed": "Nincs megerősítve"
 }

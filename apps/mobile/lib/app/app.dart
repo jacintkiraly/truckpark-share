@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart' show CupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import '../localization/generated/app_localizations.dart';
 
@@ -38,6 +39,8 @@ class _TruckParkShareAppState extends State<TruckParkShareApp> {
 
           localizationsDelegates: const [
             AppLocalizations.delegate,
+            MalteseMaterialLocalizationsDelegate(),
+            MalteseCupertinoLocalizationsDelegate(),
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -50,4 +53,36 @@ class _TruckParkShareAppState extends State<TruckParkShareApp> {
       },
     );
   }
+}
+
+class MalteseMaterialLocalizationsDelegate
+    extends LocalizationsDelegate<MaterialLocalizations> {
+  const MalteseMaterialLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => locale.languageCode == 'mt';
+
+  @override
+  Future<MaterialLocalizations> load(Locale locale) {
+    return GlobalMaterialLocalizations.delegate.load(const Locale('en'));
+  }
+
+  @override
+  bool shouldReload(MalteseMaterialLocalizationsDelegate old) => false;
+}
+
+class MalteseCupertinoLocalizationsDelegate
+    extends LocalizationsDelegate<CupertinoLocalizations> {
+  const MalteseCupertinoLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => locale.languageCode == 'mt';
+
+  @override
+  Future<CupertinoLocalizations> load(Locale locale) {
+    return GlobalCupertinoLocalizations.delegate.load(const Locale('en'));
+  }
+
+  @override
+  bool shouldReload(MalteseCupertinoLocalizationsDelegate old) => false;
 }

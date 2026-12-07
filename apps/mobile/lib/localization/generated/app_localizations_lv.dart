@@ -572,18 +572,82 @@ class AppLocalizationsLv extends AppLocalizations {
   String get parkingServiceUnknown => 'Nav datu';
 
   @override
-  String get parkingVerificationUnverified => 'Nav p?rbaud?ts';
+  String get parkingVerificationUnverified => 'Nav pārbaudīts';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'Atjaunin?jusi kopiena';
+  String get parkingVerificationCommunityUpdated => 'Atjauninājusi kopiena';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'Vad?t?js p?rbaud?jis uz vietas';
+      'Pārbaudījis vadītājs uz vietas';
 
   @override
-  String get parkingVerificationOperatorConfirmed => 'Apstiprin?jis operators';
+  String get parkingVerificationOperatorConfirmed => 'Apstiprinājis operators';
 
   @override
-  String get parkingVerificationLegacyVerified => 'Iepriek? p?rbaud?ts';
+  String get parkingVerificationLegacyVerified => 'Iepriekš pārbaudīts';
+
+  @override
+  String get parkingFacilityParking => 'Autostāvvieta';
+
+  @override
+  String get parkingFacilityFueling => 'Degvielas uzpilde';
+
+  @override
+  String get parkingFacilityRestArea => 'Atpūtas vieta';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Kravas automašīnu stāvvieta / atpūtas vieta';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Degvielas uzpilde / kravas automašīnu stāvvieta';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Stāvvieta / atpūtas vieta';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Oficiāla iestāde';
+
+  @override
+  String get parkingSourceParkingOperator => 'Stāvvietas operators';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Komerciāla datubāze';
+
+  @override
+  String get parkingSourceCommunity => 'Kopienas avots';
+
+  @override
+  String get parkingSourceResearchDataset => 'Pētniecības datu kopa';
+
+  @override
+  String get parkingSourceUnknownReliability => 'Avota uzticamība nav zināma';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Zema';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Vidēja';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Augsta';
+
+  @override
+  String get parkingDataSourceLabel => 'Datu avots';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Kravas automašīnu stāvvietas klasifikācijas uzticamība';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Droša un apsargāta kravas automašīnu stāvvieta';
+
+  @override
+  String get parkingConfirmed => 'Apstiprināts';
+
+  @override
+  String get parkingNotConfirmed => 'Nav apstiprināts';
 }

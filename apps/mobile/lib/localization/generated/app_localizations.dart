@@ -1227,6 +1227,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previously verified'**
   String get parkingVerificationLegacyVerified;
+
+  /// No description provided for @parkingFacilityParking.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get parkingFacilityParking;
+
+  /// No description provided for @parkingFacilityFueling.
+  ///
+  /// In en, this message translates to:
+  /// **'Fueling'**
+  String get parkingFacilityFueling;
+
+  /// No description provided for @parkingFacilityRestArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest area'**
+  String get parkingFacilityRestArea;
+
+  /// No description provided for @parkingFacilityTruckStopAndRestArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck stop / rest area'**
+  String get parkingFacilityTruckStopAndRestArea;
+
+  /// No description provided for @parkingFacilityFuelingAndTruckStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Fueling / truck stop'**
+  String get parkingFacilityFuelingAndTruckStop;
+
+  /// No description provided for @parkingFacilityParkingAndRestArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking / rest area'**
+  String get parkingFacilityParkingAndRestArea;
+
+  /// No description provided for @parkingSourceOfficialAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Official authority'**
+  String get parkingSourceOfficialAuthority;
+
+  /// No description provided for @parkingSourceParkingOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking operator'**
+  String get parkingSourceParkingOperator;
+
+  /// No description provided for @parkingSourceCommercialDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial database'**
+  String get parkingSourceCommercialDatabase;
+
+  /// No description provided for @parkingSourceCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community source'**
+  String get parkingSourceCommunity;
+
+  /// No description provided for @parkingSourceResearchDataset.
+  ///
+  /// In en, this message translates to:
+  /// **'Research dataset'**
+  String get parkingSourceResearchDataset;
+
+  /// No description provided for @parkingSourceUnknownReliability.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown source reliability'**
+  String get parkingSourceUnknownReliability;
+
+  /// No description provided for @parkingTruckConfidenceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get parkingTruckConfidenceLow;
+
+  /// No description provided for @parkingTruckConfidenceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get parkingTruckConfidenceMedium;
+
+  /// No description provided for @parkingTruckConfidenceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get parkingTruckConfidenceHigh;
+
+  /// No description provided for @parkingDataSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Data source'**
+  String get parkingDataSourceLabel;
+
+  /// No description provided for @parkingTruckParkingConfidenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck parking classification confidence'**
+  String get parkingTruckParkingConfidenceLabel;
+
+  /// No description provided for @parkingSafeAndSecureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe and secure truck parking'**
+  String get parkingSafeAndSecureLabel;
+
+  /// No description provided for @parkingConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get parkingConfirmed;
+
+  /// No description provided for @parkingNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed'**
+  String get parkingNotConfirmed;
 }
 
 class _AppLocalizationsDelegate

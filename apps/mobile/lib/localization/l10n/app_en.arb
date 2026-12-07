@@ -196,5 +196,29 @@
   "parkingVerificationCommunityUpdated": "Community updated",
   "parkingVerificationDriverConfirmed": "Driver verified on site",
   "parkingVerificationOperatorConfirmed": "Operator confirmed",
-  "parkingVerificationLegacyVerified": "Previously verified"
+  "parkingVerificationLegacyVerified": "Previously verified",
+
+  "parkingFacilityParking": "Parking",
+  "parkingFacilityFueling": "Fueling",
+  "parkingFacilityRestArea": "Rest area",
+  "parkingFacilityTruckStopAndRestArea": "Truck stop / rest area",
+  "parkingFacilityFuelingAndTruckStop": "Fueling / truck stop",
+  "parkingFacilityParkingAndRestArea": "Parking / rest area",
+
+  "parkingSourceOfficialAuthority": "Official authority",
+  "parkingSourceParkingOperator": "Parking operator",
+  "parkingSourceCommercialDatabase": "Commercial database",
+  "parkingSourceCommunity": "Community source",
+  "parkingSourceResearchDataset": "Research dataset",
+  "parkingSourceUnknownReliability": "Unknown source reliability",
+
+  "parkingTruckConfidenceLow": "Low",
+  "parkingTruckConfidenceMedium": "Medium",
+  "parkingTruckConfidenceHigh": "High",
+
+  "parkingDataSourceLabel": "Data source",
+  "parkingTruckParkingConfidenceLabel": "Truck parking classification confidence",
+  "parkingSafeAndSecureLabel": "Safe and secure truck parking",
+  "parkingConfirmed": "Confirmed",
+  "parkingNotConfirmed": "Not confirmed"
 }

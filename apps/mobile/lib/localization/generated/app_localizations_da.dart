@@ -562,10 +562,10 @@ class AppLocalizationsDa extends AppLocalizations {
       'Jeg afslutter parkeringen manuelt';
 
   @override
-  String get parkingServiceAvailable => 'Tilg?ngelig';
+  String get parkingServiceAvailable => 'Tilgængelig';
 
   @override
-  String get parkingServiceUnavailable => 'Ikke tilg?ngelig';
+  String get parkingServiceUnavailable => 'Ikke tilgængelig';
 
   @override
   String get parkingServiceUnknown => 'Ingen data';
@@ -574,15 +574,79 @@ class AppLocalizationsDa extends AppLocalizations {
   String get parkingVerificationUnverified => 'Ikke verificeret';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'Opdateret af f?llesskabet';
+  String get parkingVerificationCommunityUpdated => 'Opdateret af fællesskabet';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'Kontrolleret p? stedet af en chauff?r';
+      'Kontrolleret på stedet af en chauffør';
 
   @override
-  String get parkingVerificationOperatorConfirmed => 'Bekr?ftet af operat?ren';
+  String get parkingVerificationOperatorConfirmed => 'Bekræftet af operatøren';
 
   @override
   String get parkingVerificationLegacyVerified => 'Tidligere verificeret';
+
+  @override
+  String get parkingFacilityParking => 'Parkering';
+
+  @override
+  String get parkingFacilityFueling => 'Brændstofpåfyldning';
+
+  @override
+  String get parkingFacilityRestArea => 'Rasteplads';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Lastbilparkering / rasteplads';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Brændstof / lastbilparkering';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkering / rasteplads';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Offentlig myndighed';
+
+  @override
+  String get parkingSourceParkingOperator => 'Parkeringsoperatør';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Kommerciel database';
+
+  @override
+  String get parkingSourceCommunity => 'Fællesskabskilde';
+
+  @override
+  String get parkingSourceResearchDataset => 'Forskningsdatasæt';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Kildens pålidelighed er ukendt';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Lav';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Middel';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Høj';
+
+  @override
+  String get parkingDataSourceLabel => 'Datakilde';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Sikkerhed for klassificering som lastbilparkering';
+
+  @override
+  String get parkingSafeAndSecureLabel => 'Sikker og bevogtet lastbilparkering';
+
+  @override
+  String get parkingConfirmed => 'Bekræftet';
+
+  @override
+  String get parkingNotConfirmed => 'Ikke bekræftet';
 }

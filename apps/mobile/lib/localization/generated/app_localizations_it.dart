@@ -578,7 +578,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get parkingVerificationUnverified => 'Non verificato';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'Aggiornato dalla comunit?';
+  String get parkingVerificationCommunityUpdated => 'Aggiornato dalla comunità';
 
   @override
   String get parkingVerificationDriverConfirmed =>
@@ -589,4 +589,69 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Verificato in precedenza';
+
+  @override
+  String get parkingFacilityParking => 'Parcheggio';
+
+  @override
+  String get parkingFacilityFueling => 'Rifornimento';
+
+  @override
+  String get parkingFacilityRestArea => 'Area di sosta';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Parcheggio camion / area di sosta';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Rifornimento / area di sosta per camion';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parcheggio / area di sosta';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Autorità ufficiale';
+
+  @override
+  String get parkingSourceParkingOperator => 'Gestore del parcheggio';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Database commerciale';
+
+  @override
+  String get parkingSourceCommunity => 'Fonte della comunità';
+
+  @override
+  String get parkingSourceResearchDataset => 'Dataset di ricerca';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Affidabilità della fonte sconosciuta';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Bassa';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Media';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Alta';
+
+  @override
+  String get parkingDataSourceLabel => 'Fonte dei dati';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Affidabilità della classificazione come parcheggio per camion';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Parcheggio per camion sicuro e sorvegliato';
+
+  @override
+  String get parkingConfirmed => 'Confermato';
+
+  @override
+  String get parkingNotConfirmed => 'Non confermato';
 }

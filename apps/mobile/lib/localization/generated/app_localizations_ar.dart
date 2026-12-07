@@ -552,27 +552,90 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parkingSessionDurationNoPlannedEnd => 'سأنهي الوقوف يدويًا';
 
   @override
-  String get parkingServiceAvailable => '????';
+  String get parkingServiceAvailable => 'متاح';
 
   @override
-  String get parkingServiceUnavailable => '??? ????';
+  String get parkingServiceUnavailable => 'غير متاح';
 
   @override
-  String get parkingServiceUnknown => '?? ???? ??????';
+  String get parkingServiceUnknown => 'البيانات غير معروفة';
 
   @override
-  String get parkingVerificationUnverified => '??? ?????';
+  String get parkingVerificationUnverified => 'غير متحقق منه';
 
   @override
-  String get parkingVerificationCommunityUpdated => '?? ??????? ?????? ???????';
+  String get parkingVerificationCommunityUpdated => 'تم التحديث من المجتمع';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      '?? ?????? ??? ???????? ?????? ????';
+      'تم التأكيد من قبل السائق في الموقع';
 
   @override
-  String get parkingVerificationOperatorConfirmed => '?? ??????? ?? ???????';
+  String get parkingVerificationOperatorConfirmed => 'تم التأكيد من قبل المشغل';
 
   @override
-  String get parkingVerificationLegacyVerified => '?? ?????? ??? ??????';
+  String get parkingVerificationLegacyVerified => 'تم التحقق منه سابقًا';
+
+  @override
+  String get parkingFacilityParking => 'موقف سيارات';
+
+  @override
+  String get parkingFacilityFueling => 'التزود بالوقود';
+
+  @override
+  String get parkingFacilityRestArea => 'منطقة استراحة';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'موقف شاحنات / منطقة استراحة';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'التزود بالوقود / موقف شاحنات';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'موقف سيارات / منطقة استراحة';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'جهة رسمية';
+
+  @override
+  String get parkingSourceParkingOperator => 'مشغّل موقف السيارات';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'قاعدة بيانات تجارية';
+
+  @override
+  String get parkingSourceCommunity => 'مصدر مجتمعي';
+
+  @override
+  String get parkingSourceResearchDataset => 'مجموعة بيانات بحثية';
+
+  @override
+  String get parkingSourceUnknownReliability => 'موثوقية المصدر غير معروفة';
+
+  @override
+  String get parkingTruckConfidenceLow => 'منخفضة';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'متوسطة';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'مرتفعة';
+
+  @override
+  String get parkingDataSourceLabel => 'مصدر البيانات';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'موثوقية تصنيف موقف الشاحنات';
+
+  @override
+  String get parkingSafeAndSecureLabel => 'موقف شاحنات آمن ومحمي';
+
+  @override
+  String get parkingConfirmed => 'مؤكد';
+
+  @override
+  String get parkingNotConfirmed => 'غير مؤكد';
 }

@@ -569,16 +569,16 @@ class AppLocalizationsGa extends AppLocalizations {
       'Cuirfidh mé deireadh leis an bpáirceáil de láimh';
 
   @override
-  String get parkingServiceAvailable => 'Ar f?il';
+  String get parkingServiceAvailable => 'Ar fáil';
 
   @override
-  String get parkingServiceUnavailable => 'N?l ar f?il';
+  String get parkingServiceUnavailable => 'Níl ar fáil';
 
   @override
-  String get parkingServiceUnknown => 'Gan sonra?';
+  String get parkingServiceUnknown => 'Gan sonraí';
 
   @override
-  String get parkingVerificationUnverified => 'Neamhfh?oraithe';
+  String get parkingVerificationUnverified => 'Gan fíorú';
 
   @override
   String get parkingVerificationCommunityUpdated =>
@@ -586,7 +586,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'Deimhnithe ar an l?thair ag tiom?na?';
+      'Deimhnithe ar an láthair ag tiománaí';
 
   @override
   String get parkingVerificationOperatorConfirmed =>
@@ -594,4 +594,68 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Deimhnithe roimhe seo';
+
+  @override
+  String get parkingFacilityParking => 'Páirceáil';
+
+  @override
+  String get parkingFacilityFueling => 'Athbhreoslú';
+
+  @override
+  String get parkingFacilityRestArea => 'Áit scíthe';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Páirceáil trucailí / áit scíthe';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Athbhreoslú / páirceáil trucailí';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Páirceáil / áit scíthe';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Údarás oifigiúil';
+
+  @override
+  String get parkingSourceParkingOperator => 'Oibreoir páirceála';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Bunachar sonraí tráchtála';
+
+  @override
+  String get parkingSourceCommunity => 'Foinse pobail';
+
+  @override
+  String get parkingSourceResearchDataset => 'Tacar sonraí taighde';
+
+  @override
+  String get parkingSourceUnknownReliability => 'Ní fios iontaofacht na foinse';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Íseal';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Measartha';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Ard';
+
+  @override
+  String get parkingDataSourceLabel => 'Foinse sonraí';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Iontaofacht aicmithe mar pháirceáil trucailí';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Páirceáil trucailí shábháilte agus faoi fhaire';
+
+  @override
+  String get parkingConfirmed => 'Deimhnithe';
+
+  @override
+  String get parkingNotConfirmed => 'Gan deimhniú';
 }

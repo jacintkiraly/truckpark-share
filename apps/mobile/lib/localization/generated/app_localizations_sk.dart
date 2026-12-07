@@ -562,27 +562,92 @@ class AppLocalizationsSk extends AppLocalizations {
   String get parkingSessionDurationNoPlannedEnd => 'Parkovanie ukončím ručne';
 
   @override
-  String get parkingServiceAvailable => 'Dostupn?';
+  String get parkingServiceAvailable => 'Dostupné';
 
   @override
-  String get parkingServiceUnavailable => 'Nedostupn?';
+  String get parkingServiceUnavailable => 'Nedostupné';
 
   @override
-  String get parkingServiceUnknown => 'Bez ?dajov';
+  String get parkingServiceUnknown => 'Bez údajov';
 
   @override
-  String get parkingVerificationUnverified => 'Neoveren?';
+  String get parkingVerificationUnverified => 'Neoverené';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'Aktualizovan? komunitou';
+  String get parkingVerificationCommunityUpdated => 'Aktualizované komunitou';
 
   @override
-  String get parkingVerificationDriverConfirmed => 'Overen? vodi?om na mieste';
+  String get parkingVerificationDriverConfirmed => 'Overené vodičom na mieste';
 
   @override
   String get parkingVerificationOperatorConfirmed =>
-      'Potvrden? prev?dzkovate?om';
+      'Potvrdené prevádzkovateľom';
 
   @override
-  String get parkingVerificationLegacyVerified => 'Predt?m overen?';
+  String get parkingVerificationLegacyVerified => 'Predtým overené';
+
+  @override
+  String get parkingFacilityParking => 'Parkovisko';
+
+  @override
+  String get parkingFacilityFueling => 'Tankovanie';
+
+  @override
+  String get parkingFacilityRestArea => 'Odpočívadlo';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Parkovisko pre nákladné vozidlá / odpočívadlo';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Čerpacia stanica / parkovisko pre nákladné vozidlá';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkovisko / odpočívadlo';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Oficiálny orgán';
+
+  @override
+  String get parkingSourceParkingOperator => 'Prevádzkovateľ parkoviska';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Komerčná databáza';
+
+  @override
+  String get parkingSourceCommunity => 'Komunitný zdroj';
+
+  @override
+  String get parkingSourceResearchDataset => 'Výskumný súbor údajov';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Spoľahlivosť zdroja nie je známa';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Nízka';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Stredná';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Vysoká';
+
+  @override
+  String get parkingDataSourceLabel => 'Zdroj údajov';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Spoľahlivosť klasifikácie parkoviska pre nákladné vozidlá';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Bezpečné a strážené parkovisko pre nákladné vozidlá';
+
+  @override
+  String get parkingConfirmed => 'Potvrdené';
+
+  @override
+  String get parkingNotConfirmed => 'Nepotvrdené';
 }

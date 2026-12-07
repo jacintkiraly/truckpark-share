@@ -578,4 +578,66 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Varem kontrollitud';
+
+  @override
+  String get parkingFacilityParking => 'Parkla';
+
+  @override
+  String get parkingFacilityFueling => 'Tankimine';
+
+  @override
+  String get parkingFacilityRestArea => 'Puhkeala';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea => 'Veokite parkla / puhkeala';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop => 'Tankimine / veokite parkla';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkla / puhkeala';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Ametlik asutus';
+
+  @override
+  String get parkingSourceParkingOperator => 'Parkla haldaja';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Äriline andmebaas';
+
+  @override
+  String get parkingSourceCommunity => 'Kogukonna allikas';
+
+  @override
+  String get parkingSourceResearchDataset => 'Uuringuandmestik';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Allika usaldusväärsus pole teada';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Madal';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Keskmine';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Kõrge';
+
+  @override
+  String get parkingDataSourceLabel => 'Andmeallikas';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Veokiparklaks liigitamise usaldusväärsus';
+
+  @override
+  String get parkingSafeAndSecureLabel => 'Turvaline ja valvega veokiparkla';
+
+  @override
+  String get parkingConfirmed => 'Kinnitatud';
+
+  @override
+  String get parkingNotConfirmed => 'Kinnitamata';
 }

@@ -570,18 +570,83 @@ class AppLocalizationsHr extends AppLocalizations {
   String get parkingServiceUnknown => 'Nema podataka';
 
   @override
-  String get parkingVerificationUnverified => 'Nije potvr?eno';
+  String get parkingVerificationUnverified => 'Nije provjereno';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'A?urirala zajednica';
+  String get parkingVerificationCommunityUpdated => 'Ažurirala zajednica';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'Voza? provjerio na lokaciji';
+      'Vozač provjerio na lokaciji';
 
   @override
   String get parkingVerificationOperatorConfirmed => 'Potvrdio operater';
 
   @override
-  String get parkingVerificationLegacyVerified => 'Ranije potvr?eno';
+  String get parkingVerificationLegacyVerified => 'Ranije provjereno';
+
+  @override
+  String get parkingFacilityParking => 'Parkiralište';
+
+  @override
+  String get parkingFacilityFueling => 'Točenje goriva';
+
+  @override
+  String get parkingFacilityRestArea => 'Odmorište';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Parkiralište za kamione / odmorište';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Točenje goriva / parkiralište za kamione';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkiralište / odmorište';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Službeno tijelo';
+
+  @override
+  String get parkingSourceParkingOperator => 'Upravitelj parkirališta';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Komercijalna baza podataka';
+
+  @override
+  String get parkingSourceCommunity => 'Izvor zajednice';
+
+  @override
+  String get parkingSourceResearchDataset => 'Istraživački skup podataka';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Pouzdanost izvora nije poznata';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Niska';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Srednja';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Visoka';
+
+  @override
+  String get parkingDataSourceLabel => 'Izvor podataka';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Pouzdanost klasifikacije parkirališta za kamione';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Sigurno i čuvano parkiralište za kamione';
+
+  @override
+  String get parkingConfirmed => 'Potvrđeno';
+
+  @override
+  String get parkingNotConfirmed => 'Nije potvrđeno';
 }

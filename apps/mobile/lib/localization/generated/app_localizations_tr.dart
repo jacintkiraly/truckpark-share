@@ -567,26 +567,91 @@ class AppLocalizationsTr extends AppLocalizations {
   String get parkingServiceAvailable => 'Mevcut';
 
   @override
-  String get parkingServiceUnavailable => 'Mevcut de?il';
+  String get parkingServiceUnavailable => 'Mevcut değil';
 
   @override
-  String get parkingServiceUnknown => 'Veri yok';
+  String get parkingServiceUnknown => 'Bilinmiyor';
 
   @override
-  String get parkingVerificationUnverified => 'Do?rulanmad?';
+  String get parkingVerificationUnverified => 'Doğrulanmadı';
 
   @override
   String get parkingVerificationCommunityUpdated =>
-      'Topluluk taraf?ndan g?ncellendi';
+      'Topluluk tarafından güncellendi';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'S?r?c? taraf?ndan yerinde do?ruland?';
+      'Sürücü tarafından yerinde doğrulandı';
 
   @override
   String get parkingVerificationOperatorConfirmed =>
-      '??letmeci taraf?ndan onayland?';
+      'İşletmeci tarafından doğrulandı';
 
   @override
-  String get parkingVerificationLegacyVerified => 'Daha ?nce do?ruland?';
+  String get parkingVerificationLegacyVerified => 'Daha önce doğrulandı';
+
+  @override
+  String get parkingFacilityParking => 'Otopark';
+
+  @override
+  String get parkingFacilityFueling => 'Yakıt ikmali';
+
+  @override
+  String get parkingFacilityRestArea => 'Dinlenme alanı';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Kamyon park yeri / dinlenme alanı';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Yakıt ikmali / kamyon park yeri';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Otopark / dinlenme alanı';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Resmî kurum';
+
+  @override
+  String get parkingSourceParkingOperator => 'Otopark işletmecisi';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Ticari veritabanı';
+
+  @override
+  String get parkingSourceCommunity => 'Topluluk kaynağı';
+
+  @override
+  String get parkingSourceResearchDataset => 'Araştırma veri kümesi';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Kaynak güvenilirliği bilinmiyor';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Düşük';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Orta';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Yüksek';
+
+  @override
+  String get parkingDataSourceLabel => 'Veri kaynağı';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Kamyon park yeri sınıflandırmasının güvenilirliği';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Güvenli ve gözetimli kamyon park yeri';
+
+  @override
+  String get parkingConfirmed => 'Doğrulandı';
+
+  @override
+  String get parkingNotConfirmed => 'Doğrulanmadı';
 }

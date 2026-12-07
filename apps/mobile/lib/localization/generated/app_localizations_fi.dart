@@ -574,19 +574,85 @@ class AppLocalizationsFi extends AppLocalizations {
   String get parkingServiceUnknown => 'Ei tietoja';
 
   @override
-  String get parkingVerificationUnverified => 'Ei vahvistettu';
+  String get parkingVerificationUnverified => 'Vahvistamaton';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'Yhteis?n p?ivitt?m?';
+  String get parkingVerificationCommunityUpdated => 'Yhteisön päivittämä';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'Kuljettajan paikan p??ll? tarkistama';
+      'Kuljettajan paikan päällä vahvistama';
 
   @override
   String get parkingVerificationOperatorConfirmed =>
-      'Pys?k?intialueen yll?pit?j?n vahvistama';
+      'Pysäköintialueen ylläpitäjän vahvistama';
 
   @override
   String get parkingVerificationLegacyVerified => 'Aiemmin vahvistettu';
+
+  @override
+  String get parkingFacilityParking => 'Pysäköintialue';
+
+  @override
+  String get parkingFacilityFueling => 'Tankkaus';
+
+  @override
+  String get parkingFacilityRestArea => 'Levähdysalue';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Kuorma-autojen pysäköintialue / levähdysalue';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Tankkaus / kuorma-autojen pysäköintialue';
+
+  @override
+  String get parkingFacilityParkingAndRestArea =>
+      'Pysäköintialue / levähdysalue';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Viranomainen';
+
+  @override
+  String get parkingSourceParkingOperator => 'Pysäköintialueen ylläpitäjä';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Kaupallinen tietokanta';
+
+  @override
+  String get parkingSourceCommunity => 'Yhteisölähde';
+
+  @override
+  String get parkingSourceResearchDataset => 'Tutkimusaineisto';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Lähteen luotettavuus ei ole tiedossa';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Matala';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Keskitaso';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Korkea';
+
+  @override
+  String get parkingDataSourceLabel => 'Tietolähde';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Kuorma-autojen pysäköintialueeksi luokittelun luotettavuus';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Turvallinen ja vartioitu kuorma-autojen pysäköintialue';
+
+  @override
+  String get parkingConfirmed => 'Vahvistettu';
+
+  @override
+  String get parkingNotConfirmed => 'Ei vahvistettu';
 }

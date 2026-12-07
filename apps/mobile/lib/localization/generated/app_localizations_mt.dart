@@ -582,11 +582,11 @@ class AppLocalizationsMt extends AppLocalizations {
   String get parkingVerificationUnverified => 'Mhux ivverifikat';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'A??ornat mill-komunit?';
+  String get parkingVerificationCommunityUpdated => 'Aġġornat mill-komunità';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      'I??ekkjat fuq il-post minn sewwieq';
+      'Ikkonfermat fuq il-post minn sewwieq';
 
   @override
   String get parkingVerificationOperatorConfirmed =>
@@ -594,4 +594,69 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Ivverifikat qabel';
+
+  @override
+  String get parkingFacilityParking => 'Parkeġġ';
+
+  @override
+  String get parkingFacilityFueling => 'Riforniment tal-fjuwil';
+
+  @override
+  String get parkingFacilityRestArea => 'Żona ta’ mistrieħ';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Parkeġġ għat-trakkijiet / żona ta’ mistrieħ';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Riforniment / parkeġġ għat-trakkijiet';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parkeġġ / żona ta’ mistrieħ';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Awtorità uffiċjali';
+
+  @override
+  String get parkingSourceParkingOperator => 'Operatur tal-parkeġġ';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Bażi tad-dejta kummerċjali';
+
+  @override
+  String get parkingSourceCommunity => 'Sors tal-komunità';
+
+  @override
+  String get parkingSourceResearchDataset => 'Sett tad-dejta ta’ riċerka';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'L-affidabbiltà tas-sors mhijiex magħrufa';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Baxxa';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Medja';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Għolja';
+
+  @override
+  String get parkingDataSourceLabel => 'Sors tad-dejta';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Affidabbiltà tal-klassifikazzjoni bħala parkeġġ għat-trakkijiet';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Parkeġġ għat-trakkijiet sigur u mgħasses';
+
+  @override
+  String get parkingConfirmed => 'Ikkonfermat';
+
+  @override
+  String get parkingNotConfirmed => 'Mhux ikkonfermat';
 }

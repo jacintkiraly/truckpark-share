@@ -575,13 +575,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get parkingServiceUnavailable => 'Neprieinama';
 
   @override
-  String get parkingServiceUnknown => 'Duomen? n?ra';
+  String get parkingServiceUnknown => 'Duomenų nėra';
 
   @override
   String get parkingVerificationUnverified => 'Nepatvirtinta';
 
   @override
-  String get parkingVerificationCommunityUpdated => 'Atnaujino bendruomen?';
+  String get parkingVerificationCommunityUpdated => 'Atnaujino bendruomenė';
 
   @override
   String get parkingVerificationDriverConfirmed =>
@@ -591,5 +591,71 @@ class AppLocalizationsLt extends AppLocalizations {
   String get parkingVerificationOperatorConfirmed => 'Patvirtino operatorius';
 
   @override
-  String get parkingVerificationLegacyVerified => 'Patvirtinta anks?iau';
+  String get parkingVerificationLegacyVerified => 'Anksčiau patvirtinta';
+
+  @override
+  String get parkingFacilityParking => 'Automobilių stovėjimo aikštelė';
+
+  @override
+  String get parkingFacilityFueling => 'Degalų papildymas';
+
+  @override
+  String get parkingFacilityRestArea => 'Poilsio aikštelė';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Sunkvežimių stovėjimo aikštelė / poilsio aikštelė';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Degalų papildymas / sunkvežimių stovėjimo aikštelė';
+
+  @override
+  String get parkingFacilityParkingAndRestArea =>
+      'Stovėjimo aikštelė / poilsio aikštelė';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Oficiali institucija';
+
+  @override
+  String get parkingSourceParkingOperator => 'Stovėjimo aikštelės operatorius';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Komercinė duomenų bazė';
+
+  @override
+  String get parkingSourceCommunity => 'Bendruomenės šaltinis';
+
+  @override
+  String get parkingSourceResearchDataset => 'Tyrimų duomenų rinkinys';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Šaltinio patikimumas nežinomas';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Žemas';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Vidutinis';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Aukštas';
+
+  @override
+  String get parkingDataSourceLabel => 'Duomenų šaltinis';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Priskyrimo sunkvežimių stovėjimo aikštelei patikimumas';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Saugi ir saugoma sunkvežimių stovėjimo aikštelė';
+
+  @override
+  String get parkingConfirmed => 'Patvirtinta';
+
+  @override
+  String get parkingNotConfirmed => 'Nepatvirtinta';
 }

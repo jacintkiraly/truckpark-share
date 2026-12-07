@@ -573,16 +573,16 @@ class AppLocalizationsPt extends AppLocalizations {
       'Vou terminar o estacionamento manualmente';
 
   @override
-  String get parkingServiceAvailable => 'Dispon?vel';
+  String get parkingServiceAvailable => 'Disponível';
 
   @override
-  String get parkingServiceUnavailable => 'N?o dispon?vel';
+  String get parkingServiceUnavailable => 'Não disponível';
 
   @override
   String get parkingServiceUnknown => 'Sem dados';
 
   @override
-  String get parkingVerificationUnverified => 'N?o verificado';
+  String get parkingVerificationUnverified => 'Não verificado';
 
   @override
   String get parkingVerificationCommunityUpdated =>
@@ -597,4 +597,71 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Verificado anteriormente';
+
+  @override
+  String get parkingFacilityParking => 'Estacionamento';
+
+  @override
+  String get parkingFacilityFueling => 'Abastecimento de combustível';
+
+  @override
+  String get parkingFacilityRestArea => 'Área de descanso';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Estacionamento para caminhões / área de descanso';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Abastecimento / estacionamento para caminhões';
+
+  @override
+  String get parkingFacilityParkingAndRestArea =>
+      'Estacionamento / área de descanso';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Autoridade oficial';
+
+  @override
+  String get parkingSourceParkingOperator => 'Operador do estacionamento';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Base de dados comercial';
+
+  @override
+  String get parkingSourceCommunity => 'Fonte comunitária';
+
+  @override
+  String get parkingSourceResearchDataset =>
+      'Conjunto de dados de investigação';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Fiabilidade da fonte desconhecida';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Baixa';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Média';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Alta';
+
+  @override
+  String get parkingDataSourceLabel => 'Fonte dos dados';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Fiabilidade da classificação como estacionamento para caminhões';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Estacionamento seguro e vigiado para caminhões';
+
+  @override
+  String get parkingConfirmed => 'Confirmado';
+
+  @override
+  String get parkingNotConfirmed => 'Não confirmado';
 }

@@ -577,4 +577,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parkingVerificationLegacyVerified => 'Previously verified';
+
+  @override
+  String get parkingFacilityParking => 'Parking';
+
+  @override
+  String get parkingFacilityFueling => 'Fueling';
+
+  @override
+  String get parkingFacilityRestArea => 'Rest area';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea => 'Truck stop / rest area';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop => 'Fueling / truck stop';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Parking / rest area';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Official authority';
+
+  @override
+  String get parkingSourceParkingOperator => 'Parking operator';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Commercial database';
+
+  @override
+  String get parkingSourceCommunity => 'Community source';
+
+  @override
+  String get parkingSourceResearchDataset => 'Research dataset';
+
+  @override
+  String get parkingSourceUnknownReliability => 'Unknown source reliability';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Low';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Medium';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'High';
+
+  @override
+  String get parkingDataSourceLabel => 'Data source';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Truck parking classification confidence';
+
+  @override
+  String get parkingSafeAndSecureLabel => 'Safe and secure truck parking';
+
+  @override
+  String get parkingConfirmed => 'Confirmed';
+
+  @override
+  String get parkingNotConfirmed => 'Not confirmed';
 }

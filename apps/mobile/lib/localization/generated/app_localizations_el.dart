@@ -572,29 +572,94 @@ class AppLocalizationsEl extends AppLocalizations {
       'Θα τερματίσω τη στάθμευση χειροκίνητα';
 
   @override
-  String get parkingServiceAvailable => '?????????';
+  String get parkingServiceAvailable => 'Διαθέσιμο';
 
   @override
-  String get parkingServiceUnavailable => '?? ?????????';
+  String get parkingServiceUnavailable => 'Μη διαθέσιμο';
 
   @override
-  String get parkingServiceUnknown => '??? ???????? ????????';
+  String get parkingServiceUnknown => 'Δεν υπάρχουν δεδομένα';
 
   @override
-  String get parkingVerificationUnverified => '?? ????????????';
+  String get parkingVerificationUnverified => 'Μη επαληθευμένο';
 
   @override
   String get parkingVerificationCommunityUpdated =>
-      '??????????? ??? ??? ?????????';
+      'Ενημερώθηκε από την κοινότητα';
 
   @override
   String get parkingVerificationDriverConfirmed =>
-      '????????????? ???????? ??? ?????';
+      'Επιβεβαιώθηκε επιτόπου από οδηγό';
 
   @override
   String get parkingVerificationOperatorConfirmed =>
-      '????????????? ??? ??? ????? ?????????????';
+      'Επιβεβαιώθηκε από τον διαχειριστή';
 
   @override
-  String get parkingVerificationLegacyVerified => '???????????? ??????????';
+  String get parkingVerificationLegacyVerified => 'Επαληθεύτηκε παλαιότερα';
+
+  @override
+  String get parkingFacilityParking => 'Χώρος στάθμευσης';
+
+  @override
+  String get parkingFacilityFueling => 'Ανεφοδιασμός καυσίμων';
+
+  @override
+  String get parkingFacilityRestArea => 'Χώρος ανάπαυσης';
+
+  @override
+  String get parkingFacilityTruckStopAndRestArea =>
+      'Στάθμευση φορτηγών / χώρος ανάπαυσης';
+
+  @override
+  String get parkingFacilityFuelingAndTruckStop =>
+      'Ανεφοδιασμός / στάθμευση φορτηγών';
+
+  @override
+  String get parkingFacilityParkingAndRestArea => 'Στάθμευση / χώρος ανάπαυσης';
+
+  @override
+  String get parkingSourceOfficialAuthority => 'Επίσημη αρχή';
+
+  @override
+  String get parkingSourceParkingOperator => 'Διαχειριστής χώρου στάθμευσης';
+
+  @override
+  String get parkingSourceCommercialDatabase => 'Εμπορική βάση δεδομένων';
+
+  @override
+  String get parkingSourceCommunity => 'Κοινοτική πηγή';
+
+  @override
+  String get parkingSourceResearchDataset => 'Ερευνητικό σύνολο δεδομένων';
+
+  @override
+  String get parkingSourceUnknownReliability =>
+      'Η αξιοπιστία της πηγής είναι άγνωστη';
+
+  @override
+  String get parkingTruckConfidenceLow => 'Χαμηλή';
+
+  @override
+  String get parkingTruckConfidenceMedium => 'Μεσαία';
+
+  @override
+  String get parkingTruckConfidenceHigh => 'Υψηλή';
+
+  @override
+  String get parkingDataSourceLabel => 'Πηγή δεδομένων';
+
+  @override
+  String get parkingTruckParkingConfidenceLabel =>
+      'Αξιοπιστία ταξινόμησης ως χώρου στάθμευσης φορτηγών';
+
+  @override
+  String get parkingSafeAndSecureLabel =>
+      'Ασφαλής και φυλασσόμενος χώρος στάθμευσης φορτηγών';
+
+  @override
+  String get parkingConfirmed => 'Επιβεβαιωμένο';
+
+  @override
+  String get parkingNotConfirmed => 'Μη επιβεβαιωμένο';
 }
